@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fuerza en Acción - Aventura</title>
+    <link rel="stylesheet" href="juego2.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+    <div class="game2-container">
+
+        <!-- PANTALLA DE INICIO -->
+        <div id="pantallaInicio" class="pantalla activa">
+            <div class="historia-box">
+                <div class="historia-icono">⚡</div>
+                <h1>Fuerza en Acción</h1>
+                <div class="historia-texto">
+                    <p><strong>📖 Historia:</strong> El profesor Newton te ha enviado a una misión para recolectar <strong>cristales de fuerza</strong> en 4 mundos. Cada mundo está lleno de obstáculos y enemigos que pondrán a prueba tu dominio de las <strong>fuerzas físicas</strong>.</p>
+                    <p>🌍 <strong>¿Cómo jugar?</strong> Muévete con <kbd>W A S D</kbd> o flechas. Salta con <kbd>ESPACIO</kbd>. Toca los bloques <kbd>?</kbd> para responder preguntas de física. Llega a la <strong>bandera</strong> para avanzar.</p>
+                    <p>🎯 <strong>Objetivo:</strong> Supera los 4 mundos, recolecta cristales y demuestra que eres un maestro de la física.</p>
+                    <p><i class="fas fa-rocket"></i> <strong>¿Listo para la aventura?</strong></p>
+                </div>
+                <button id="btnComenzarJuego" class="btn-iniciar">🚀 ¡Comenzar aventura!</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA DE JUEGO -->
+        <div id="pantallaJuego" class="pantalla">
+            <div class="game-header2">
+                <div class="nivel-info">
+                    <span class="nivel-label">Mundo</span>
+                    <span class="nivel-numero" id="nivelActual">1</span>
+                    <span class="nivel-max">/ 4</span>
+                </div>
+                <div class="puntuacion-info">
+                    <span><i class="fas fa-star"></i> Puntos: <span id="puntosActual">0</span></span>
+                </div>
+                <div class="vidas-info">
+                    <span>Vidas: <span id="vidasActual">❤️❤️❤️</span></span>
+                </div>
+                <div class="progreso-barras">
+                    <span>Progreso: <span id="progresoTexto">0%</span></span>
+                    <div class="barra-progreso">
+                        <div class="barra-llena" id="barraProgreso" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas del juego -->
+            <canvas id="gameCanvas" width="800" height="400"></canvas>
+
+            <!-- Mensaje contextual -->
+            <div id="mensajeContexto" class="mensaje-contexto"></div>
+
+            <!-- Botones de control (móvil) -->
+            <div class="controles-moviles">
+                <button id="btnIzq">◀</button>
+                <button id="btnDer">▶</button>
+                <button id="btnSaltar">⬆</button>
+            </div>
+        </div>
+
+        <!-- MODAL DE PREGUNTAS -->
+        <div id="modalPregunta" class="modal-pregunta">
+            <div class="modal-contenido-pregunta">
+                <h3><i class="fas fa-brain"></i> Pregunta de Física</h3>
+                <p id="preguntaTexto">Cargando pregunta...</p>
+                <div id="opcionesContainer" class="opciones-pregunta"></div>
+                <div id="feedbackPregunta" class="feedback-pregunta"></div>
+            </div>
+        </div>
+
+        <!-- GAME OVER -->
+        <div id="pantallaGameOver" class="pantalla">
+            <div class="gameover-box">
+                <div class="gameover-icono">💀</div>
+                <h2>¡Game Over!</h2>
+                <p>Has perdido todas tus vidas.</p>
+                <p>Puntuación: <span id="puntuacionGameOver">0</span></p>
+                <button id="btnReintentar" class="btn-reiniciar">🔄 Reintentar</button>
+                <button id="btnVolverIndexGameOver" class="btn-volver-index">🏠 Volver al inicio</button>
+            </div>
+        </div>
+
+        <!-- COMPLETADO -->
+        <div id="pantallaCompletado" class="pantalla">
+            <div class="completado-box">
+                <div class="trofeo-icono">🏆</div>
+                <h2>¡Misión cumplida!</h2>
+                <p>Has dominado las fuerzas y superado los 4 mundos.</p>
+                <p>Tu puntuación final: <span id="puntuacionFinal">0</span></p>
+                <p class="mensaje-final">🌟 ¡Eres un verdadero maestro de la física aplicada!</p>
+                <button id="btnReiniciarJuego" class="btn-reiniciar">🔄 Jugar de nuevo</button>
+                <button id="btnVolverIndex" class="btn-volver-index">🏠 Volver al inicio</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="juego2.js"></script>
+</body>
+</html>

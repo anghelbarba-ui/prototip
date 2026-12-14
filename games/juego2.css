@@ -1,0 +1,396 @@
+/* ============================================================
+   ESTILOS PARA "FUERZA EN ACCIÓN" - VERSIÓN DEFINITIVA
+   ============================================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ====== CAMBIO: altura 100% sin scroll ====== */
+body {
+    background: #0a0f1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 10px;
+    overflow: hidden;
+}
+
+/* ====== CAMBIO: contenedor flexible ====== */
+.game2-container {
+    max-width: 850px;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #1a2a2e, #0f1a1e);
+    border-radius: 30px;
+    padding: 22px;
+    color: #fff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.pantalla {
+    display: none;
+    flex-direction: column;
+    animation: fadeInUp 0.5s ease;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+.pantalla.activa {
+    display: flex;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* HISTORIA */
+.historia-box {
+    text-align: center;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+.historia-icono {
+    font-size: 3.5rem;
+    margin-bottom: 8px;
+    animation: float-icon 3s ease-in-out infinite;
+}
+@keyframes float-icon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.historia-box h1 {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: #f9a825;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+    text-shadow: 0 0 30px rgba(249, 168, 37, 0.2);
+}
+.historia-texto {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 20px;
+    padding: 20px 24px;
+    text-align: left;
+    line-height: 1.7;
+    font-size: 1rem;
+    color: #ddd;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    margin-bottom: 20px;
+    max-height: 280px;
+    overflow-y: auto;
+}
+.historia-texto p {
+    margin-bottom: 10px;
+}
+.historia-texto strong {
+    color: #f9a825;
+}
+.historia-texto kbd {
+    background: #2a2a3a;
+    padding: 2px 10px;
+    border-radius: 6px;
+    border: 1px solid #555;
+    font-size: 0.9rem;
+    color: #f9a825;
+}
+.btn-iniciar {
+    padding: 14px 44px;
+    background: linear-gradient(135deg, #f9a825, #f57f17);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 20px rgba(249, 168, 37, 0.4);
+    margin: 0 auto;
+}
+.btn-iniciar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 30px rgba(249, 168, 37, 0.6);
+}
+
+/* JUEGO */
+.game-header2 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 16px;
+    padding: 10px 18px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    flex-shrink: 0;
+}
+.nivel-info, .puntuacion-info, .vidas-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+}
+.nivel-label {
+    color: #8a9bb5;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+.nivel-numero {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #f9a825;
+}
+.progreso-barras {
+    flex: 1;
+    min-width: 150px;
+}
+.progreso-barras span {
+    font-size: 0.75rem;
+    color: #8a9bb5;
+    display: block;
+    margin-bottom: 4px;
+}
+.barra-progreso {
+    width: 100%;
+    height: 8px;
+    background: #2a2a3a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.barra-llena {
+    height: 100%;
+    background: linear-gradient(90deg, #f9a825, #f57f17);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+/* ====== CAMBIO: canvas flexible ====== */
+#gameCanvas {
+    width: 100%;
+    height: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #87CEEB;
+    border-radius: 16px;
+    display: block;
+    border: 2px solid rgba(255, 255, 255, 0.06);
+    object-fit: contain;
+}
+
+.mensaje-contexto {
+    text-align: center;
+    padding: 6px;
+    font-size: 0.85rem;
+    color: #f9a825;
+    min-height: 26px;
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    margin-top: 8px;
+    flex-shrink: 0;
+}
+
+.controles-moviles {
+    display: none;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 10px;
+    flex-shrink: 0;
+}
+.controles-moviles button {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 1.4rem;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+}
+
+/* MODAL PREGUNTAS */
+.modal-pregunta {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    border-radius: 30px;
+    padding: 20px;
+}
+.modal-pregunta.activo {
+    display: flex;
+}
+.modal-contenido-pregunta {
+    background: linear-gradient(145deg, #1e2a2e, #0f1a1e);
+    padding: 28px;
+    border-radius: 24px;
+    max-width: 460px;
+    width: 100%;
+    border: 2px solid #f9a825;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+    max-height: 90%;
+    overflow-y: auto;
+}
+.modal-contenido-pregunta h3 {
+    color: #f9a825;
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+}
+.modal-contenido-pregunta p {
+    color: #ddd;
+    font-size: 1rem;
+    margin-bottom: 18px;
+}
+.opciones-pregunta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.opcion-btn-pregunta {
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #fff;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+    text-align: left;
+}
+.opcion-btn-pregunta:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #f9a825;
+}
+.opcion-btn-pregunta.correcta {
+    background: rgba(46, 213, 115, 0.25);
+    border-color: #2ed573;
+}
+.opcion-btn-pregunta.incorrecta {
+    background: rgba(255, 71, 87, 0.25);
+    border-color: #ff4757;
+}
+.feedback-pregunta {
+    margin-top: 14px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    min-height: 26px;
+}
+.feedback-correcto { color: #2ed573; }
+.feedback-incorrecto { color: #ff4757; }
+
+/* GAME OVER */
+.gameover-box {
+    text-align: center;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 1 auto;
+}
+.gameover-icono {
+    font-size: 4rem;
+    margin-bottom: 8px;
+}
+.gameover-box h2 {
+    font-size: 2.2rem;
+    color: #ff4757;
+    margin-bottom: 10px;
+}
+.gameover-box p {
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 8px;
+}
+
+/* COMPLETADO */
+.completado-box {
+    text-align: center;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 1 auto;
+}
+.trofeo-icono {
+    font-size: 4rem;
+    margin-bottom: 8px;
+    animation: float-icon 2s ease-in-out infinite;
+}
+.completado-box h2 {
+    font-size: 2rem;
+    color: #f9a825;
+    margin-bottom: 10px;
+}
+.completado-box p {
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 8px;
+}
+.mensaje-final {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #f9a825;
+    margin: 12px 0 20px;
+}
+.btn-reiniciar, .btn-volver-index {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 6px;
+}
+.btn-reiniciar {
+    background: linear-gradient(135deg, #f9a825, #f57f17);
+    color: #fff;
+}
+.btn-reiniciar:hover {
+    transform: scale(1.05);
+}
+.btn-volver-index {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.btn-volver-index:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .game2-container { padding: 14px; }
+    .historia-box h1 { font-size: 1.8rem; }
+    .historia-texto { padding: 14px; font-size: 0.9rem; max-height: 220px; }
+    .game-header2 { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 12px; }
+    .controles-moviles { display: flex; }
+    .modal-contenido-pregunta { padding: 18px; }
+}

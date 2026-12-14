@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aterrizaje Lunar - Misión Física</title>
+    <link rel="stylesheet" href="juego.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+    <div class="game-page-container">
+        <!-- Encabezado -->
+        <div class="game-header">
+            <div class="title-group">
+                <h1>🚀 Aterrizaje Lunar</h1>
+                <span class="badge-mision">🌙 Misión Lunar</span>
+            </div>
+            <a href="../html/index.html" class="btn-volver"><i class="fas fa-arrow-left"></i> Volver al inicio</a>
+        </div>
+
+        <!-- Área del juego -->
+        <div class="game-wrapper" id="gameWrapper">
+            <canvas id="gameCanvas"></canvas>
+
+            <!-- Overlay de instrucciones -->
+            <div class="instructions-overlay" id="instructionsOverlay">
+                <div class="instructions-box">
+                    <h2 id="instructionsTitle">🌙 Misión: Aterrizaje Lunar</h2>
+                    <div id="instructionsContent">
+                        <p><strong>🎯 Objetivo:</strong> Aterriza suavemente en la plataforma.</p>
+                        <p><strong>⚠️ Peligros:</strong> Asteroides, viento y jefe final.</p>
+                        <p><strong>🎮 Controles:</strong> Presiona <kbd>ESPACIO</kbd> o haz clic en <strong>"Propulsores"</strong> para frenar.</p>
+                    </div>
+                    <button class="btn-start-mission" id="startMissionBtn">🚀 Comenzar misión</button>
+                </div>
+            </div>
+
+            <!-- Overlay de preguntas -->
+            <div class="question-overlay" id="questionOverlay">
+                <div class="question-box" id="questionBox">
+                    <h3><i class="fas fa-brain"></i> Pregunta de Física</h3>
+                    <p id="questionText">Cargando pregunta...</p>
+                    <div class="options" id="optionsContainer"></div>
+                    <div class="feedback" id="feedbackMessage"></div>
+                </div>
+            </div>
+
+            <!-- HUD -->
+            <div class="game-hud" id="gameHud">
+                <div class="hud-item">
+                    <span class="label">Nivel</span>
+                    <span class="value" id="levelDisplay">1</span>
+                </div>
+                <div class="hud-item">
+                    <span class="label">Altura</span>
+                    <span class="value" id="altitudeDisplay">0 m</span>
+                </div>
+                <div class="hud-item">
+                    <span class="label">Velocidad</span>
+                    <span class="value" id="speedDisplay">0.0 m/s</span>
+                </div>
+                <div class="hud-item">
+                    <span class="label">Combustible</span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <div class="fuel-bar-bg"><div class="fuel-bar-fill" id="fuelFill" style="width:100%"></div></div>
+                        <span class="value" id="fuelDisplay">100%</span>
+                    </div>
+                </div>
+                <div class="hud-item">
+                    <span class="label">Medallas</span>
+                    <span class="value" id="medalsDisplay">🌙</span>
+                </div>
+                <div class="hud-item">
+                    <span class="label">Puntos</span>
+                    <span class="value" id="pointsDisplay">0</span>
+                </div>
+                <div class="game-controls">
+                    <button class="btn-thrust" id="thrustBtn">🔥 Propulsores</button>
+                    <button class="btn-reset-game" id="resetGameBtn">🔄 Reintentar</button>
+                </div>
+            </div>
+
+            <!-- Mensaje de estado -->
+            <div class="game-message info" id="gameMessage">🚀 Prepárate para la misión</div>
+        </div>
+
+        <!-- Pie de página -->
+        <div class="game-footer">
+            <span><i class="fas fa-gamepad"></i> Usa ESPACIO o el botón para propulsores</span>
+            <span><i class="fas fa-rocket"></i> ¡Aterriza suavemente!</span>
+        </div>
+    </div>
+
+    <script src="juego.js"></script>
+</body>
+</html>

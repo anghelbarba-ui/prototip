@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador de Movimiento - Misión Cinemática</title>
+    <link rel="stylesheet" href="juego3.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+    <div class="game3-container">
+
+        <!-- ==================== PANTALLA DE INTRODUCCIÓN ==================== -->
+        <div id="pantalla3Inicio" class="pantalla3 activa">
+            <div class="intro3-box">
+                <div class="intro3-icono">🛸</div>
+                <h1>Simulador de Movimiento</h1>
+                <div class="intro3-texto">
+                    <p><strong>📖 Historia:</strong> Eres un ingeniero de la <strong>Agencia Cinemática</strong>. La <strong>Dra. Velocidad</strong> te ha asignado pilotar el prototipo <strong>"Fotón-1"</strong> a través de <strong>5 túneles de prueba</strong>. Cada túnel tiene reglas físicas diferentes que pondrán a prueba tu dominio del <strong>movimiento rectilíneo</strong>.</p>
+                    <p><strong>🎮 Controles:</strong> <kbd>→</kbd> o <kbd>D</kbd> para acelerar · <kbd>←</kbd> o <kbd>A</kbd> para frenar · <kbd>ESPACIO</kbd> para freno de emergencia.</p>
+                    <p><strong>🎯 Objetivo:</strong> Llega a la meta cumpliendo las condiciones de cada túnel. Respeta los límites de velocidad, esquiva obstáculos y demuestra tu maestría en cinemática.</p>
+                    <p><i class="fas fa-flask"></i> <strong>¿Listo para la misión?</strong></p>
+                </div>
+                <button id="btnComenzar3" class="btn3-iniciar">🚀 Iniciar simulación</button>
+            </div>
+        </div>
+
+        <!-- ==================== PANTALLA DE JUEGO ==================== -->
+        <div id="pantalla3Juego" class="pantalla3">
+
+            <!-- HUD superior -->
+            <div class="hud3-superior">
+                <div class="hud3-item">
+                    <span class="hud3-label">Nivel</span>
+                    <span class="hud3-valor" id="nivel3">1</span>
+                    <span class="hud3-max">/5</span>
+                </div>
+                <div class="hud3-item">
+                    <span class="hud3-label">Velocidad</span>
+                    <span class="hud3-valor grande" id="velocidad3">0.0</span>
+                    <span class="hud3-unidad">m/s</span>
+                </div>
+                <div class="hud3-item">
+                    <span class="hud3-label">Aceleración</span>
+                    <span class="hud3-valor" id="aceleracion3">0.0</span>
+                    <span class="hud3-unidad">m/s²</span>
+                </div>
+                <div class="hud3-item">
+                    <span class="hud3-label">Distancia</span>
+                    <span class="hud3-valor" id="distancia3">0</span>
+                    <span class="hud3-unidad">m</span>
+                </div>
+                <div class="hud3-item">
+                    <span class="hud3-label">Tiempo</span>
+                    <span class="hud3-valor" id="tiempo3">0.0</span>
+                    <span class="hud3-unidad">s</span>
+                </div>
+                <div class="hud3-item">
+                    <span class="hud3-label">Puntos</span>
+                    <span class="hud3-valor" id="puntos3">0</span>
+                </div>
+            </div>
+
+            <!-- Canvas del juego -->
+            <canvas id="canvas3"></canvas>
+
+            <!-- Objetivo del nivel -->
+            <div class="objetivo3" id="objetivo3">
+                <span class="objetivo3-icono">🎯</span>
+                <span id="objetivoTexto3">Objetivo del nivel...</span>
+            </div>
+
+            <!-- Controles -->
+            <div class="controles3">
+                <button class="btn3-control" id="btnFrenar3">
+                    <i class="fas fa-arrow-left"></i> Frenar
+                </button>
+                <button class="btn3-control btn3-freno" id="btnFrenoEmergencia3">
+                    <i class="fas fa-hand"></i> Freno
+                </button>
+                <button class="btn3-control btn3-acelerar" id="btnAcelerar3">
+                    Acelerar <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== MODAL DE PREGUNTA ==================== -->
+        <div id="modal3Pregunta" class="modal3-pregunta">
+            <div class="modal3-contenido">
+                <h3><i class="fas fa-brain"></i> Pregunta de Cinemática</h3>
+                <p id="pregunta3Texto">Cargando pregunta...</p>
+                <div id="opciones3Container" class="opciones3"></div>
+                <div id="feedback3" class="feedback3"></div>
+            </div>
+        </div>
+
+        <!-- ==================== NIVEL COMPLETADO ==================== -->
+        <div id="pantalla3NivelCompletado" class="pantalla3">
+            <div class="completado3-box">
+                <div class="completado3-icono">✨</div>
+                <h2>¡Túnel superado!</h2>
+                <p id="completado3Stats"></p>
+                <button id="btnContinuar3" class="btn3-iniciar">➡️ Siguiente túnel</button>
+            </div>
+        </div>
+
+        <!-- ==================== GAME OVER ==================== -->
+        <div id="pantalla3GameOver" class="pantalla3">
+            <div class="gameover3-box">
+                <div class="gameover3-icono">💥</div>
+                <h2>¡Misión fallida!</h2>
+                <p id="gameover3Razon"></p>
+                <button id="btnReintentar3" class="btn3-iniciar">🔄 Reintentar túnel</button>
+            </div>
+        </div>
+
+        <!-- ==================== FINAL ==================== -->
+        <div id="pantalla3Final" class="pantalla3">
+            <div class="final3-box">
+                <div class="final3-icono">🏆</div>
+                <h2>¡Misión cumplida!</h2>
+                <p>Has dominado los 5 túneles del simulador.</p>
+                <p class="final3-puntaje">Puntuación final: <span id="puntaje3Final">0</span></p>
+                <p class="final3-mensaje">🌟 ¡Eres un maestro de la cinemática!</p>
+                <button id="btnReiniciar3" class="btn3-iniciar">🔄 Jugar de nuevo</button>
+                <button id="btnVolver3" class="btn3-volver">🏠 Volver al inicio</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="juego3.js"></script>
+</body>
+</html>

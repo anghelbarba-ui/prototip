@@ -1,0 +1,392 @@
+/* ============================================================
+   ESTILOS ESPECÍFICOS PARA LA PÁGINA DEL JUEGO
+   ============================================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ====== CAMBIO: altura fija al 100% y sin scroll ====== */
+body {
+    background: #0a0f1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    padding: 10px;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+/* ====== CAMBIO: contenedor ocupa toda la altura disponible ====== */
+.game-page-container {
+    max-width: 1000px;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #1a2a1a, #0e1a0e);
+    border-radius: 28px;
+    padding: 20px;
+    color: white;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.game-header .title-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.game-header h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #f9a825;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+.game-header .badge-mision {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 4px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #f9a825;
+}
+
+.btn-volver {
+    padding: 8px 22px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn-volver:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+/* ====== CAMBIO: wrapper flexible que se ajusta al espacio ====== */
+.game-wrapper {
+    background: #0a0f1a;
+    border-radius: 20px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    width: 100% !important;
+    height: 100% !important;
+    flex: 1 1 auto;
+    min-height: 0;
+    border-radius: 16px;
+    background: #000;
+    display: block;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+/* ========== OVERLAY DE INSTRUCCIONES ========== */
+.instructions-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 30;
+    border-radius: 16px;
+    padding: 20px;
+}
+.instructions-overlay.active {
+    display: flex;
+}
+.instructions-box {
+    background: linear-gradient(145deg, #1e2a2e, #0f1a1e);
+    padding: 32px 30px;
+    border-radius: 24px;
+    max-width: 500px;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+    text-align: center;
+    animation: fadeInUp 0.5s ease;
+}
+.instructions-box h2 {
+    color: #f9a825;
+    font-size: 1.6rem;
+    margin-bottom: 16px;
+}
+.instructions-box p {
+    color: #ddd;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    text-align: left;
+}
+.instructions-box kbd {
+    background: #2a2a3a;
+    padding: 2px 10px;
+    border-radius: 6px;
+    border: 1px solid #555;
+    font-size: 0.9rem;
+    color: #f9a825;
+}
+.btn-start-mission {
+    margin-top: 20px;
+    padding: 12px 32px;
+    background: linear-gradient(135deg, #f9a825, #f57f17);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 20px rgba(249, 168, 37, 0.4);
+}
+.btn-start-mission:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 30px rgba(249, 168, 37, 0.6);
+}
+
+/* ========== OVERLAY DE PREGUNTAS ========== */
+.question-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    border-radius: 16px;
+    padding: 20px;
+}
+.question-overlay.active {
+    display: flex;
+}
+.question-box {
+    background: linear-gradient(145deg, #1e2a2e, #0f1a1e);
+    padding: 30px 28px;
+    border-radius: 20px;
+    max-width: 480px;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    animation: fadeInUp 0.4s ease;
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.question-box h3 {
+    color: #f9a825;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.question-box p {
+    color: #ddd;
+    font-size: 1rem;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+.question-box .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.question-box .option-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #fff;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+    text-align: left;
+}
+.question-box .option-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #f9a825;
+    transform: scale(1.02);
+}
+.question-box .option-btn.correct {
+    background: rgba(46, 213, 115, 0.25);
+    border-color: #2ed573;
+}
+.question-box .option-btn.wrong {
+    background: rgba(255, 71, 87, 0.25);
+    border-color: #ff4757;
+}
+.question-box .feedback {
+    margin-top: 14px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+.question-box .feedback.correct { color: #2ed573; }
+.question-box .feedback.wrong { color: #ff4757; }
+
+/* ========== HUD ========== */
+.game-hud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(6px);
+    border-radius: 14px;
+    color: #fff;
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    margin-top: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    flex-shrink: 0;
+}
+.hud-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.hud-item .label {
+    color: #8a9bb5;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+.hud-item .value {
+    font-weight: 700;
+    font-size: 1rem;
+}
+.hud-item .value.danger { color: #ff4757; }
+.hud-item .value.success { color: #2ed573; }
+.hud-item .value.warning { color: #feca57; }
+
+.fuel-bar-bg {
+    width: 120px;
+    height: 8px;
+    background: #2a2a3a;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #444;
+}
+.fuel-bar-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ff6b6b, #feca57, #2ed573);
+    transition: width 0.15s ease;
+    border-radius: 10px;
+}
+
+.game-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+.btn-thrust {
+    padding: 8px 24px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 4px 15px rgba(238, 90, 36, 0.3);
+    letter-spacing: 1px;
+}
+.btn-thrust:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(238, 90, 36, 0.5); }
+.btn-thrust:active { transform: scale(0.95); }
+.btn-thrust:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.btn-reset-game {
+    padding: 8px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 0.8rem;
+}
+.btn-reset-game:hover { background: rgba(255, 255, 255, 0.08); }
+
+.game-message {
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 6px 0 2px;
+    min-height: 1.8em;
+    flex-shrink: 0;
+}
+.game-message.success { color: #2ed573; }
+.game-message.fail { color: #ff4757; }
+.game-message.info { color: #feca57; }
+.game-message.bonus { color: #a29bfe; }
+
+.game-footer {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 0.75rem;
+    padding: 0 6px;
+    flex-shrink: 0;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 600px) {
+    .game-page-container { padding: 12px; }
+    .game-header h1 { font-size: 1.3rem; }
+    .game-hud { flex-direction: column; align-items: stretch; gap: 8px; }
+    .fuel-bar-bg { width: 100%; }
+    .game-controls { justify-content: center; }
+    .question-box, .instructions-box { padding: 20px; }
+    .question-box p, .instructions-box p { font-size: 0.9rem; }
+}

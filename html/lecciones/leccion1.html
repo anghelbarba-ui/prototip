@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lección 1: Cinemática - DeepFísica</title>
+    <link rel="stylesheet" href="lecciones.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="leccion-page">
+
+    <div class="leccion-wrapper">
+
+        <div class="leccion-topbar">
+            <a href="lecciones.html" class="btn-volver">
+                <i class="fas fa-arrow-left"></i> Volver al índice
+            </a>
+            <div class="leccion-nombre">📚 Lección 1 · Cinemática</div>
+        </div>
+
+        <!-- ============ PANTALLA 1: INTRO ============ -->
+        <div class="pantallaL activa" id="pantallaIntro">
+            <div class="intro-box">
+                <div class="intro-emoji">🚗</div>
+                <h1>Cinemática</h1>
+                <div class="subtitulo">Lección 1 · Fundamentos</div>
+
+                <div class="intro-historia">
+                    <p><strong>📖 Historia:</strong> Eres un ingeniero de la <strong>Fórmula 1</strong>. Tu equipo te ha encomendado analizar el rendimiento de un nuevo monoplaza durante las pruebas de pretemporada.</p>
+                    <p>Debes describir con precisión cómo se mueve el auto: <em>a qué velocidad viaja, cuánto tarda en acelerar de 0 a 100 km/h, cuánta distancia recorre en cada vuelta</em>. Sin embargo, solo tienes los datos crudos de los sensores. ¡Necesitas dominar la <strong>cinemática</strong> para interpretarlos!</p>
+                    <p>En esta lección aprenderás a describir cualquier movimiento con solo tres herramientas: <strong>posición</strong>, <strong>velocidad</strong> y <strong>aceleración</strong>.</p>
+                </div>
+
+                <div class="motivacion-box">
+                    <p>¡Tú puedes con esto! Al terminar, verás el mundo como un ingeniero. Cada movimiento tendrá sentido.</p>
+                </div>
+
+                <div class="intro-datos">
+                    <div class="intro-dato">
+                        <span class="num">9</span>
+                        <span class="lbl">Slides</span>
+                    </div>
+                    <div class="intro-dato">
+                        <span class="num">3</span>
+                        <span class="lbl">Preguntas</span>
+                    </div>
+                    <div class="intro-dato">
+                        <span class="num">~8</span>
+                        <span class="lbl">Minutos</span>
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:center; margin-top:10px;">
+                    <button class="btn-nav btn-nav-sig" id="btnEmpezar">
+                        <i class="fas fa-rocket"></i> ¡Comenzar lección!
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ PANTALLA 2: SLIDES / QUIZ ============ -->
+        <div class="pantallaL" id="pantallaSlide">
+            <div id="slideContenido"></div>
+        </div>
+
+        <!-- ============ PANTALLA 3: RESULTADO ============ -->
+        <div class="pantallaL" id="pantallaResultado">
+            <div class="resultado-box">
+                <div class="resultado-emoji" id="resEmoji">🏆</div>
+                <h2 id="resTitulo">¡Excelente!</h2>
+                <p id="resSubtitulo">Has completado la lección de Cinemática.</p>
+
+                <div class="resultado-stats" id="resStats"></div>
+
+                <div class="resultado-mensaje" id="resMensaje">¡Sigue así, campeón!</div>
+
+                <div class="resultado-botones">
+                    <button class="btn-nav btn-nav-ant" id="btnRepasar">
+                        <i class="fas fa-redo"></i> Repasar
+                    </button>
+                    <a href="lecciones.html" class="btn-nav btn-nav-sig">
+                        <i class="fas fa-th-large"></i> Volver al índice
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="leccion1.js"></script>
+</body>
+</html>

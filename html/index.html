@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepFísica | U.E. Atahualpa</title>
+    <link rel="stylesheet" href="../css/principal.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+    <!-- ============================================================
+    AGENTE FLOTANTE
+    ============================================================ -->
+    <button class="agent-float-btn" id="agentToggleBtn">
+        <span class="pulse"></span>
+        <span class="badge"></span>
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <div class="agent-panel" id="agentPanel">
+        <div class="chat-card">
+            <div class="chat-card-header">
+                <div class="chat-avatar">
+                    <i class="fas fa-robot"></i>
+                    <span class="online-dot"></span>
+                </div>
+                <div class="chat-title">
+                    <h4>Tutor de IA</h4>
+                    <p><span class="status-dot"></span> <span id="iaStatus">✅ En línea</span></p>
+                </div>
+                <button class="chat-minimize" id="chatMinimizeFloat">
+                    <i class="fas fa-minus"></i>
+                </button>
+            </div>
+            <div class="chat-messages" id="heroChatMessages">
+                <div class="message bot">
+                    <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="message-bubble">
+                        <p>👋 ¡Hola! Soy tu <strong>Tutor de DeepFísica</strong>.</p>
+                        <p>Pregúntame sobre <strong>cinemática</strong>, <strong>dinámica</strong>, <strong>energía</strong> o cualquier tema de segundo de bachillerato. 🚀</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-suggestions" id="heroSuggestions">
+                <button class="suggestion-btn" data-question="¿Qué es la física?"><i class="fas fa-atom"></i> ¿Qué es Física?</button>
+                <button class="suggestion-btn" data-question="¿Qué es la cinemática?"><i class="fas fa-car"></i> Cinemática</button>
+                <button class="suggestion-btn" data-question="Explica las leyes de Newton"><i class="fas fa-weight-hanging"></i> Leyes de Newton</button>
+                <button class="suggestion-btn" data-question="¿Cómo funciona la energía?"><i class="fas fa-bolt"></i> Energía</button>
+                <button class="suggestion-btn" data-question="Ayuda con circuitos eléctricos"><i class="fas fa-lightbulb"></i> Circuitos</button>
+                <button class="suggestion-btn" data-question="¿Qué es el movimiento circular uniforme?"><i class="fas fa-circle"></i> MCU</button>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="heroChatInput" placeholder="Escribe tu pregunta..." autocomplete="off" />
+                <button id="heroChatSend"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            <div class="chat-footer">
+                <span><i class="fas fa-microchip"></i> Potenciado por DeepSeek AI</span>
+                <span><i class="fas fa-shield-alt"></i> Seguro</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    HEADER
+    ============================================================ -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="#">
+                    <span class="logo-icon"><i class="fas fa-atom"></i></span>
+                    <span class="logo-text">Deep<span class="logo-highlight">Física</span></span>
+                </a>
+                <span class="logo-sub">U.E. Atahualpa</span>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#inicio" class="active">INICIO</a></li>
+                    <li><a href="#recursos">RECURSOS</a></li>
+                    <li><a href="#unidades">UNIDADES</a></li>
+                    <li><a href="#lecciones">LECCIONES</a></li>
+                    <li><a href="#juegos">JUEGOS</a></li>
+                    <li><a href="#" id="btnGuiaMenu">GUÍA</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    HERO
+    ============================================================ -->
+    <section id="inicio" class="hero">
+        <div class="hero-bg">
+            <div class="hero-particles">
+                <span class="particle"></span><span class="particle"></span>
+                <span class="particle"></span><span class="particle"></span>
+                <span class="particle"></span><span class="particle"></span>
+                <span class="particle"></span><span class="particle"></span>
+                <span class="particle"></span><span class="particle"></span>
+            </div>
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="container hero-container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge"><i class="fas fa-flask"></i> UNIDADES INTERACTIVAS DE FÍSICA</div>
+                    <h1>Domina la Física<br /><span class="text-highlight">con Inteligencia Artificial</span></h1>
+                    <p class="hero-description">Explora unidades interactivas, resuelve desafíos y aprende con nuestro tutor de IA. Contenido completo para fortalecer tu aprendizaje autónomo en <strong>Segundo de Bachillerato</strong>.</p>
+                    <div class="hero-cta">
+                        <a href="#unidades" class="btn btn-primary"><i class="fas fa-play"></i> Explorar Unidades</a>
+                        <a href="#recursos" class="btn btn-outline"><i class="fas fa-graduation-cap"></i> Ver Recursos</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator"><span>Explora más</span><i class="fas fa-chevron-down"></i></div>
+    </section>
+
+    <!-- ============================================================
+    RECURSOS
+    ============================================================ -->
+    <section id="recursos" class="recursos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-gem"></i> LO QUE OFRECEMOS</span>
+                <h2>Recursos de <span class="text-highlight">DeepFísica</span></h2>
+                <p class="section-description">Nuestra colección de recursos de física ha sido elaborada meticulosamente para estudiantes de <strong>Segundo de Bachillerato</strong>.</p>
+            </div>
+            <div class="recursos-grid">
+                <div class="recurso-card">
+                    <div class="recurso-icon"><i class="fas fa-cubes"></i></div>
+                    <h4>Unidades Interactivas</h4>
+                    <p>Contenido completo de física para aprender explorando.</p>
+                    <a href="#unidades" class="recurso-link">Explorar todo →</a>
+                </div>
+                <div class="recurso-card">
+                    <div class="recurso-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h4>Lecciones y Guías</h4>
+                    <p>Contenido estructurado con ejemplos prácticos y ejercicios.</p>
+                    <a href="#lecciones" class="recurso-link">Aprender más →</a>
+                </div>
+                <div class="recurso-card">
+                    <div class="recurso-icon"><i class="fas fa-gamepad"></i></div>
+                    <h4>Gamificación</h4>
+                    <p>Juegos interactivos que refuerzan tu comprensión de la física.</p>
+                    <a href="#juegos" class="recurso-link">Explorar todo →</a>
+                </div>
+                <div class="recurso-card">
+                    <div class="recurso-icon"><i class="fas fa-robot"></i></div>
+                    <h4>Tutor de IA</h4>
+                    <p>Resuelve tus dudas con nuestro asistente virtual disponible 24/7.</p>
+                    <a href="#inicio" class="recurso-link">Probar →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    UNIDADES
+    ============================================================ -->
+    <section id="unidades" class="unidades">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-book"></i> UNIDAD 1</span>
+                <h2>Movimiento y <span class="text-highlight">Fuerza</span></h2>
+                <p class="section-description">Contenido basado en el texto de Física de <strong>Segundo de Bachillerato</strong> del Ministerio de Educación de Ecuador.</p>
+            </div>
+
+            <div class="unidades-grid">
+                <div class="unidad-card">
+                    <div class="unidad-icon"><i class="fas fa-arrow-right"></i></div>
+                    <h4>1. Movimiento en línea recta</h4>
+                    <p>MRU · MRUV · Velocidad · Aceleración · Gráficas</p>
+                    <button onclick="abrirDiapoUnidad1()" class="btn btn-secondary btn-small">
+                        <i class="fas fa-play"></i> Explorar
+                    </button>
+                </div>
+
+                <div class="unidad-card">
+                    <div class="unidad-icon"><i class="fas fa-arrows-alt"></i></div>
+                    <h4>2. Movimiento en dos dimensiones</h4>
+                    <p>Vectores · Trayectorias · Tiro parabólico</p>
+                    <button onclick="abrirDiapoUnidad2()" class="btn btn-secondary btn-small">
+                        <i class="fas fa-play"></i> Explorar
+                    </button>
+                </div>
+
+                <div class="unidad-card">
+                    <div class="unidad-icon"><i class="fas fa-circle"></i></div>
+                    <h4>3. Movimiento circular</h4>
+                    <p>MCU · MCUV · Velocidad angular · Aceleración centrípeta</p>
+                    <button onclick="abrirDiapoUnidad3()" class="btn btn-secondary btn-small">
+                        <i class="fas fa-play"></i> Explorar
+                    </button>
+                </div>
+
+                <div class="unidad-card">
+                    <div class="unidad-icon"><i class="fas fa-weight-hanging"></i></div>
+                    <h4>4. Leyes de Newton</h4>
+                    <p>Diagramas de cuerpo libre · Fuerzas · Inercia · Dinámica</p>
+                    <button onclick="abrirDiapoUnidad4()" class="btn btn-secondary btn-small">
+                        <i class="fas fa-play"></i> Explorar
+                    </button>
+                </div>
+
+                <div class="unidad-card">
+                    <div class="unidad-icon"><i class="fas fa-arrow-up"></i></div>
+                    <h4>5. Lanzamiento vertical</h4>
+                    <p>Caída libre · Tiro vertical · Altura máxima · Tiempo de vuelo</p>
+                    <button onclick="abrirDiapoUnidad5()" class="btn btn-secondary btn-small">
+                        <i class="fas fa-play"></i> Explorar
+                    </button>
+                </div>
+
+                <div class="unidad-card">
+                    <div class="unidad-icon"><i class="fas fa-compress-alt"></i></div>
+                    <h4>6. Fuerza elástica</h4>
+                    <p>Ley de Hooke · Resortes · Constante elástica · Deformación</p>
+                    <button onclick="abrirDiapoUnidad6()" class="btn btn-secondary btn-small">
+                        <i class="fas fa-play"></i> Explorar
+                    </button>
+                </div>
+
+                <div class="unidad-card">
+                    <div class="unidad-icon"><i class="fas fa-wave-square"></i></div>
+                    <h4>7. Movimiento armónico simple</h4>
+                    <p>Péndulo · Oscilaciones · Período · Frecuencia · Energía</p>
+                    <button onclick="abrirDiapoUnidad7()" class="btn btn-secondary btn-small">
+                        <i class="fas fa-play"></i> Explorar
+                    </button>
+                </div>
+            </div>
+
+            <div class="unidades-more">
+                <p>📚 <strong>Próximamente:</strong> Unidad 2 · Electricidad | Unidad 3 · Energía | Unidad 4 · Universo y Física Moderna</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    LECCIONES INTERACTIVAS
+    ============================================================ -->
+    <section id="lecciones" class="lecciones">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-book-open"></i> LECCIONES</span>
+                <h2>Lecciones de <span class="text-highlight">DeepFísica</span></h2>
+                <p class="section-description">Domina los fundamentos con explicaciones claras y ejemplos prácticos.</p>
+            </div>
+            <div class="lecciones-grid">
+
+                <article class="leccion-card">
+                    <div class="card-icon"><i class="fas fa-car"></i></div>
+                    <span class="card-badge">Fundamentos</span>
+                    <h3>Movimiento Rectilíneo</h3>
+                    <p>MRU, MRUV, velocidad y aceleración en una dimensión.</p>
+                    <button class="btn btn-secondary btn-small btn-abrir-leccion" data-leccion="l1">
+                        Ver Lección <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="leccion-card">
+                    <div class="card-icon"><i class="fas fa-arrows-alt"></i></div>
+                    <span class="card-badge">Intermedio</span>
+                    <h3>Movimiento 2D</h3>
+                    <p>Vectores, descomposición de velocidad y tiro parabólico.</p>
+                    <button class="btn btn-secondary btn-small btn-abrir-leccion" data-leccion="l2">
+                        Ver Lección <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="leccion-card">
+                    <div class="card-icon"><i class="fas fa-circle-notch"></i></div>
+                    <span class="card-badge">Intermedio</span>
+                    <h3>Movimiento Circular</h3>
+                    <p>Velocidad angular, periodo, frecuencia y aceleración centrípeta.</p>
+                    <button class="btn btn-secondary btn-small btn-abrir-leccion" data-leccion="l3">
+                        Ver Lección <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="leccion-card">
+                    <div class="card-icon"><i class="fas fa-weight-hanging"></i></div>
+                    <span class="card-badge">Fundamentos</span>
+                    <h3>Leyes de Newton</h3>
+                    <p>Inercia, fuerza, masa, aceleración y diagramas de cuerpo libre.</p>
+                    <button class="btn btn-secondary btn-small btn-abrir-leccion" data-leccion="l4">
+                        Ver Lección <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="leccion-card">
+                    <div class="card-icon"><i class="fas fa-arrow-up"></i></div>
+                    <span class="card-badge">Avanzado</span>
+                    <h3>Lanzamiento Vertical</h3>
+                    <p>Caída libre, altura máxima y simetría del movimiento.</p>
+                    <button class="btn btn-secondary btn-small btn-abrir-leccion" data-leccion="l5">
+                        Ver Lección <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="leccion-card">
+                    <div class="card-icon"><i class="fas fa-compress-alt"></i></div>
+                    <span class="card-badge">Avanzado</span>
+                    <h3>Fuerza Elástica</h3>
+                    <p>Ley de Hooke, deformación y constante de rigidez.</p>
+                    <button class="btn btn-secondary btn-small btn-abrir-leccion" data-leccion="l6">
+                        Ver Lección <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="leccion-card">
+                    <div class="card-icon"><i class="fas fa-wave-square"></i></div>
+                    <span class="card-badge">Avanzado</span>
+                    <h3>Mov. Armónico Simple</h3>
+                    <p>Péndulos, oscilaciones, periodo y frecuencia.</p>
+                    <button class="btn btn-secondary btn-small btn-abrir-leccion" data-leccion="l7">
+                        Ver Lección <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    JUEGOS
+    ============================================================ -->
+    <section id="juegos" class="juegos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-gamepad"></i> GAMIFICACIÓN</span>
+                <h2>Juegos <span class="text-highlight">Interactivos</span></h2>
+                <p class="section-description">Aprende jugando con actividades gamificadas que refuerzan tu comprensión.</p>
+            </div>
+            <div class="juegos-grid">
+                <div class="juego-card">
+                    <div class="juego-icon"><i class="fas fa-question-circle"></i></div>
+                    <span class="juego-badge">🧠 Quiz</span>
+                    <h4>Quiz de Física</h4>
+                    <p>7 categorías con 70 preguntas basadas en el libro de texto. ¡Pon a prueba tu conocimiento!</p>
+                    <button class="btn btn-secondary btn-small" id="btnAbrirModalJuego4">
+                        <i class="fas fa-play"></i> Jugar
+                    </button>
+                </div>
+                <div class="juego-card">
+                    <div class="juego-icon"><i class="fas fa-chart-line"></i></div>
+                    <span class="juego-badge">🛸 Simulación</span>
+                    <h4>Simulador de Movimiento</h4>
+                    <p>5 túneles de cinemática: límites de velocidad, frenado preciso y más.</p>
+                    <button class="btn btn-secondary btn-small" id="btnAbrirModalJuego3">
+                        <i class="fas fa-play"></i> Jugar
+                    </button>
+                </div>
+                <div class="juego-card">
+                    <div class="juego-icon"><i class="fas fa-rocket"></i></div>
+                    <span class="juego-badge">🚀 Simulación</span>
+                    <h4>Aterrizaje Lunar</h4>
+                    <p>4 niveles: esquiva asteroides, viento y jefe final. ¡Gana medallas!</p>
+                    <button class="btn btn-secondary btn-small" id="btnAbrirModalJuego">
+                        <i class="fas fa-play"></i> Jugar
+                    </button>
+                </div>
+                <div class="juego-card">
+                    <div class="juego-icon"><i class="fas fa-hand-fist"></i></div>
+                    <span class="juego-badge">⚡ Aventura</span>
+                    <h4>Fuerza en Acción</h4>
+                    <p>Juego de plataformas estilo Mario Bros con preguntas de física.</p>
+                    <button class="btn btn-secondary btn-small" id="btnAbrirModalJuego2">
+                        <i class="fas fa-play"></i> Jugar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <span class="footer-logo"><i class="fas fa-atom"></i> DeepFísica</span>
+                <span class="footer-institution">Unidad Educativa Atahualpa</span>
+                <p class="footer-desc">Fortaleciendo el aprendizaje autónomo de Física en Segundo de Bachillerato.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column"><h4>Navegación</h4><a href="#inicio">Inicio</a><a href="#recursos">Recursos</a><a href="#unidades">Unidades</a><a href="#lecciones">Lecciones</a><a href="#juegos">Juegos</a></div>
+                <div class="footer-column"><h4>Recursos</h4><a href="#">Guías de Estudio</a><a href="#">Videos Educativos</a><a href="#">Unidades</a></div>
+                <div class="footer-column"><h4>Legal</h4><a href="#">Política de Privacidad</a><a href="#">Términos de Uso</a></div>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 - Proyecto de Titulación</p>
+                <p class="footer-dev"><i class="fas fa-code"></i> Desarrollado con ❤️ para el aprendizaje</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    MODALES PARA JUEGOS Y LECCIONES
+    ============================================================ -->
+    <div class="modal-overlay-iframe" id="modalJuego">
+        <div class="modal-contenido-iframe">
+            <button class="modal-cerrar-iframe" id="cerrarModalJuego">&times;</button>
+            <div class="modal-iframe-wrapper"><iframe src="../games/juego.html" id="iframeJuego" frameborder="0"></iframe></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay-iframe" id="modalJuego2">
+        <div class="modal-contenido-iframe">
+            <button class="modal-cerrar-iframe" id="cerrarModalJuego2">&times;</button>
+            <div class="modal-iframe-wrapper"><iframe src="../games/juego2.html" id="iframeJuego2" frameborder="0"></iframe></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay-iframe" id="modalJuego3">
+        <div class="modal-contenido-iframe">
+            <button class="modal-cerrar-iframe" id="cerrarModalJuego3">&times;</button>
+            <div class="modal-iframe-wrapper"><iframe src="../games/juego3.html" id="iframeJuego3" frameborder="0"></iframe></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay-iframe" id="modalJuego4">
+        <div class="modal-contenido-iframe">
+            <button class="modal-cerrar-iframe" id="cerrarModalJuego4">&times;</button>
+            <div class="modal-iframe-wrapper"><iframe src="../games/juego4.html" id="iframeJuego4" frameborder="0"></iframe></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay-iframe" id="modalLeccion">
+        <div class="modal-contenido-iframe">
+            <button class="modal-cerrar-iframe" id="cerrarModalLeccion">&times;</button>
+            <div class="modal-iframe-wrapper"><iframe src="" id="iframeLeccion" frameborder="0"></iframe></div>
+        </div>
+    </div>
+
+    <!-- MODAL GUÍA -->
+    <div class="modal-guia" id="modalGuia">
+        <div class="modal-guia-contenido">
+            <div class="modal-guia-header">
+                <h2><i class="fas fa-compass"></i> Guía de DeepFísica</h2>
+                <button class="modal-guia-cerrar" id="cerrarGuia">&times;</button>
+            </div>
+            <div class="modal-guia-body">
+                <div class="paso-guia-modal"><span class="paso-icono-modal">🧭</span><div><h4>1. Navegación</h4><p>Usa el menú superior para moverte entre las secciones.</p></div></div>
+                <div class="paso-guia-modal"><span class="paso-icono-modal">📚</span><div><h4>2. Unidades y Lecciones</h4><p>Explora las unidades interactivas y las lecciones.</p></div></div>
+                <div class="paso-guia-modal"><span class="paso-icono-modal">🎮</span><div><h4>3. Gamificación</h4><p>Juega y aprende con los juegos educativos.</p></div></div>
+                <div class="paso-guia-modal"><span class="paso-icono-modal">🤖</span><div><h4>4. Tutor de IA</h4><p>Haz clic en el botón flotante 🤖 para preguntar.</p></div></div>
+                <div class="paso-guia-modal"><span class="paso-icono-modal">💡</span><div><h4>5. ¿Cómo empezar?</h4><p>Haz clic en "Explorar Unidades" o usa el Tutor de IA.</p></div></div>
+            </div>
+            <div class="modal-guia-footer"><button class="btn btn-primary" id="cerrarGuiaBtn">¡Entendido!</button></div>
+        </div>
+    </div>
+
+    <!-- ===== NUBE FLOTANTE DE LECCIONES ===== -->
+    <div class="nube-overlay" id="nubeLeccion">
+        <div class="nube-leccion">
+            <div class="nube-header">
+                <div class="nube-icon" id="nubeIcon"><i class="fas fa-atom"></i></div>
+                <div class="nube-titulo">
+                    <h2 id="nubeTitulo">Lección</h2>
+                    <p id="nubeSubtitulo">Contenido interactivo</p>
+                </div>
+                <button class="nube-cerrar" id="nubeCerrar" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="nube-body" id="nubeBody"></div>
+            <div class="nube-footer" id="nubeFooter" style="display: none;">
+                <button class="btn btn-primary" id="nubeEntendido"><i class="fas fa-check"></i> Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODALES DIAPOSITIVAS (7 UNIDADES)                            -->
+    <!-- ============================================================ -->
+    <div class="modal-diapo" id="modalDiapoUnidad1">
+        <div class="modal-diapo-contenido">
+            <div class="diapo-header"><div><span class="diapo-badge">Unidad 1 • Tema 1</span><h2>Movimiento en Línea Recta</h2></div><button class="diapo-cerrar" id="cerrarDiapoBtn">&times;</button></div>
+            <div class="diapo-body" id="diapoBodyUnidad1"></div>
+            <div class="diapo-footer"><button class="diapo-nav-btn" id="btnDiapoPrev"><i class="fas fa-chevron-left"></i> Anterior</button><div class="diapo-contador" id="diapoContador">1 / 20</div><button class="diapo-nav-btn" id="btnDiapoNext">Siguiente <i class="fas fa-chevron-right"></i></button></div>
+        </div>
+    </div>
+
+    <div class="modal-diapo" id="modalDiapoUnidad2">
+        <div class="modal-diapo-contenido">
+            <div class="diapo-header"><div><span class="diapo-badge">Unidad 1 • Tema 2</span><h2>Movimiento en Dos Dimensiones</h2></div><button class="diapo-cerrar" id="cerrarDiapoBtn2">&times;</button></div>
+            <div class="diapo-body" id="diapoBodyUnidad2"></div>
+            <div class="diapo-footer"><button class="diapo-nav-btn" id="btnDiapoPrev2"><i class="fas fa-chevron-left"></i> Anterior</button><div class="diapo-contador" id="diapoContador2">1 / 15</div><button class="diapo-nav-btn" id="btnDiapoNext2">Siguiente <i class="fas fa-chevron-right"></i></button></div>
+        </div>
+    </div>
+
+    <div class="modal-diapo" id="modalDiapoUnidad3">
+        <div class="modal-diapo-contenido">
+            <div class="diapo-header"><div><span class="diapo-badge">Unidad 1 • Tema 3</span><h2>Movimiento Circular</h2></div><button class="diapo-cerrar" id="cerrarDiapoBtn3">&times;</button></div>
+            <div class="diapo-body" id="diapoBodyUnidad3"></div>
+            <div class="diapo-footer"><button class="diapo-nav-btn" id="btnDiapoPrev3"><i class="fas fa-chevron-left"></i> Anterior</button><div class="diapo-contador" id="diapoContador3">1 / 15</div><button class="diapo-nav-btn" id="btnDiapoNext3">Siguiente <i class="fas fa-chevron-right"></i></button></div>
+        </div>
+    </div>
+
+    <div class="modal-diapo" id="modalDiapoUnidad4">
+        <div class="modal-diapo-contenido">
+            <div class="diapo-header"><div><span class="diapo-badge">Unidad 1 • Tema 4</span><h2>Leyes de Newton y DCL</h2></div><button class="diapo-cerrar" id="cerrarDiapoBtn4">&times;</button></div>
+            <div class="diapo-body" id="diapoBodyUnidad4"></div>
+            <div class="diapo-footer"><button class="diapo-nav-btn" id="btnDiapoPrev4"><i class="fas fa-chevron-left"></i> Anterior</button><div class="diapo-contador" id="diapoContador4">1 / 14</div><button class="diapo-nav-btn" id="btnDiapoNext4">Siguiente <i class="fas fa-chevron-right"></i></button></div>
+        </div>
+    </div>
+
+    <div class="modal-diapo" id="modalDiapoUnidad5">
+        <div class="modal-diapo-contenido">
+            <div class="diapo-header"><div><span class="diapo-badge">Unidad 1 • Tema 5</span><h2>Lanzamiento Vertical</h2></div><button class="diapo-cerrar" id="cerrarDiapoBtn5">&times;</button></div>
+            <div class="diapo-body" id="diapoBodyUnidad5"></div>
+            <div class="diapo-footer"><button class="diapo-nav-btn" id="btnDiapoPrev5"><i class="fas fa-chevron-left"></i> Anterior</button><div class="diapo-contador" id="diapoContador5">1 / 13</div><button class="diapo-nav-btn" id="btnDiapoNext5">Siguiente <i class="fas fa-chevron-right"></i></button></div>
+        </div>
+    </div>
+
+    <div class="modal-diapo" id="modalDiapoUnidad6">
+        <div class="modal-diapo-contenido">
+            <div class="diapo-header"><div><span class="diapo-badge">Unidad 1 • Tema 6</span><h2>Fuerza Elástica</h2></div><button class="diapo-cerrar" id="cerrarDiapoBtn6">&times;</button></div>
+            <div class="diapo-body" id="diapoBodyUnidad6"></div>
+            <div class="diapo-footer"><button class="diapo-nav-btn" id="btnDiapoPrev6"><i class="fas fa-chevron-left"></i> Anterior</button><div class="diapo-contador" id="diapoContador6">1 / 6</div><button class="diapo-nav-btn" id="btnDiapoNext6">Siguiente <i class="fas fa-chevron-right"></i></button></div>
+        </div>
+    </div>
+
+    <div class="modal-diapo" id="modalDiapoUnidad7">
+        <div class="modal-diapo-contenido">
+            <div class="diapo-header"><div><span class="diapo-badge">Unidad 1 • Tema 7</span><h2>Movimiento Armónico Simple</h2></div><button class="diapo-cerrar" id="cerrarDiapoBtn7">&times;</button></div>
+            <div class="diapo-body" id="diapoBodyUnidad7"></div>
+            <div class="diapo-footer"><button class="diapo-nav-btn" id="btnDiapoPrev7"><i class="fas fa-chevron-left"></i> Anterior</button><div class="diapo-contador" id="diapoContador7">1 / 6</div><button class="diapo-nav-btn" id="btnDiapoNext7">Siguiente <i class="fas fa-chevron-right"></i></button></div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS ORIGINALES -->
+    <script src="../js/script.js"></script>
+
+    <!-- SCRIPT DE LAS DIAPOSITIVAS Y LECCIONES -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // ==========================================
+            // LÓGICA UNIDAD 1
+            // ==========================================
+            const modal1 = document.getElementById('modalDiapoUnidad1');
+            const body1 = document.getElementById('diapoBodyUnidad1');
+            const prev1 = document.getElementById('btnDiapoPrev');
+            const next1 = document.getElementById('btnDiapoNext');
+            const cont1 = document.getElementById('diapoContador');
+            const cerrar1 = document.getElementById('cerrarDiapoBtn');
+            let act1 = 0;
+            const d1 = [
+                `<div class="diapo-cover"><div class="diapo-cover-badge">Física • 2.º Bachillerato</div><h1>Movimiento en Línea Recta</h1><p>Estudio fundamental de la cinemática en una dimensión: posición, velocidad y aceleración.</p></div>`,
+                `<div class="diapo-highlight"><i class="fas fa-running diapo-highlight-icon"></i><h2>Conceptos de Cinemática</h2><p>Comprender cómo se mueven los objetos sin considerar las fuerzas que originan dicho movimiento.</p></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-map"></i> Marco y Posición</h2><div class="diapo-cards-grid cols-3"><div class="diapo-card"><i class="fas fa-compass diapo-card-icon"></i><h4>Sistema de Referencia</h4><p>Punto u objeto fijo desde el cual observamos y medimos cualquier cambio de posición.</p></div><div class="diapo-card"><i class="fas fa-map-marker-alt diapo-card-icon"></i><h4>Posición (x)</h4><p>Ubicación exacta de una partícula sobre la recta en un instante determinado de tiempo.</p></div><div class="diapo-card"><i class="fas fa-route diapo-card-icon"></i><h4>Trayectoria</h4><p>Línea imaginaria continua formada por todos los puntos que recorren el cuerpo móvil.</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-arrows-alt-h"></i> Desplazamiento y Distancia</h2><div class="diapo-text"><ul><li><strong>Desplazamiento (Δx):</strong> Vector que une la posición inicial con la final.</li><li><strong>Distancia (d):</strong> Longitud total de la trayectoria efectivamente recorrida.</li><li>En línea recta sin retorno, la distancia y el módulo del desplazamiento coinciden.</li><li>Si el móvil regresa al origen, el desplazamiento neto es cero.</li></ul><div class="formula-box" style="font-size:0.95rem; margin-top:15px; text-align:left;"><strong>Ejemplo:</strong><br>Si vas de A a B (+60 Km) y regresas a A (-60 Km):<br>Distancia = 120 Km<br>Desplazamiento = 0 Km</div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-tachometer-alt"></i> Rapidez vs. Velocidad</h2><div class="diapo-cards-grid cols-2"><div class="diapo-card"><i class="fas fa-gauge-simple-high diapo-card-icon"></i><h4>Rapidez (Escalar)</h4><p>Indica qué tan rápido se mueve un objeto independientemente de la dirección.<br><br><strong>Unidad SI:</strong> metros por segundo (m/s)</p></div><div class="diapo-card"><i class="fas fa-location-arrow diapo-card-icon"></i><h4>Velocidad (Vectorial)</h4><p>Relaciona el cambio de posición con el tiempo. Posee módulo, dirección y sentido positivo/negativo.</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-stopwatch"></i> Velocidad Media</h2><div class="diapo-text"><p>La <strong>velocidad media</strong> representa el cociente entre el desplazamiento efectuado y el tiempo empleado.</p><div class="formula-box">v = Δx / Δt</div><p>La <strong>velocidad instantánea</strong> refleja el valor en un instante exacto, tal como lo indica el velocímetro de un vehículo.</p></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-bolt"></i> Concepto de Aceleración</h2><div class="diapo-text"><p>La aceleración evalúa la rapidez con la que varía la velocidad respecto al tiempo.</p><div class="formula-box">a = Δv / Δt</div><p>Si la velocidad aumenta, la aceleración es positiva. Si disminuye (frenado), es negativa o desaceleración.</p></div></div>`,
+                `<div class="diapo-highlight"><i class="fas fa-road diapo-highlight-icon"></i><h2>Movimiento Uniforme (MRU)</h2><p>Trayectoria rectilínea a velocidad constante y aceleración estrictamente nula.</p></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-key"></i> Claves del MRU</h2><div class="diapo-text"><ul><li>✓ <strong>Velocidad constante:</strong> No cambia en módulo, dirección ni sentido durante el trayecto.</li><li>✓ <strong>Aceleración nula:</strong> Al no haber variación en la velocidad, la aceleración equivale a cero (a = 0).</li><li>✓ <strong>Tiempos iguales, distancias iguales:</strong> El objeto recorre espacios idénticos en intervalos homogéneos.</li><li>✓ <strong>Trayectoria recta:</strong> El desplazamiento ocurre exclusivamente sobre una misma línea.</li></ul></div></div>`,
+                `<div class="diapo-formula-slide"><div class="diapo-formula-sub">Ecuación Horaria de Posición</div><h2 class="diapo-subtitle" style="justify-content:center;"><i class="fas fa-calculator"></i> Ecuación del MRU</h2><div class="formula-box" style="font-size: 1.5rem; margin: 20px 0;">x = x₀ + v · t</div><p class="diapo-text" style="text-align:center;">Donde x₀ es la posición inicial y v es la velocidad constante.</p></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-chart-line"></i> Gráficas del MRU</h2><div class="diapo-cards-grid cols-2"><div class="diapo-card"><h4>Posición - Tiempo (x - t)</h4><p>Es una recta inclinada. La pendiente de esta recta equivale directamente a la velocidad constante.</p></div><div class="diapo-card"><h4>Velocidad - Tiempo (v - t)</h4><p>Es una recta horizontal paralela al eje t. El área bajo la recta representa la distancia recorrida.</p></div></div></div>`,
+                `<div class="diapo-highlight"><i class="fas fa-chart-area diapo-highlight-icon"></i><h2>Movimiento Variado (MRUV)</h2><p>Movimiento en línea recta donde la velocidad cambia uniformemente debido a una aceleración constante.</p></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-cogs"></i> Fundamentos del MRUV</h2><div class="diapo-cards-grid cols-3"><div class="diapo-card"><i class="fas fa-gauge diapo-card-icon"></i><h4>Aceleración Constante</h4><p>La magnitud de la aceleración no cambia a lo largo del movimiento.</p></div><div class="diapo-card"><i class="fas fa-arrow-up-right-dots diapo-card-icon"></i><h4>Mov. Acelerado</h4><p>Aceleración y velocidad tienen el mismo signo (aumenta la velocidad).</p></div><div class="diapo-card"><i class="fas fa-arrow-down-right-dots diapo-card-icon"></i><h4>Mov. Retardado</h4><p>Aceleración se opone al sentido de la velocidad (disminuye).</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-calculator"></i> Ecuaciones del MRUV</h2><ul class="diapo-text" style="list-style-type:none; padding-left:0;"><li style="margin-bottom:10px;">✓ <strong>Velocidad en función del tiempo:</strong> <div class="formula-box">v = v₀ + a · t</div></li><li style="margin-bottom:10px;">✓ <strong>Posición en función del tiempo:</strong> <div class="formula-box">x = x₀ + v₀·t + ½at²</div></li><li>✓ <strong>Ecuación independiente del tiempo:</strong> <div class="formula-box">v² = v₀² + 2a·Δx</div></li></ul></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-chart-bar"></i> Gráfica Velocidad - Tiempo</h2><div class="diapo-text"><p>En el MRUV, la gráfica v-t es una <strong>línea recta inclinada</strong>.</p><ul><li>La <strong>pendiente</strong> representa la aceleración constante (a).</li><li>El <strong>área</strong> bajo la curva es la distancia recorrida (Δx).</li></ul></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-flag-checkered"></i> Pruebas de Aceleración</h2><div class="diapo-text"><p>Las pruebas automotrices miden el tiempo necesario para acelerar un vehículo desde el reposo hasta 100 km/h.</p><p>A menor tiempo empleado en alcanzar la velocidad objetivo, <strong>mayor es la aceleración</strong> producida por el motor.</p></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-balance-scale"></i> Comparativa MRU y MRUV</h2><table class="diapo-table"><thead><tr><th>Parámetro</th><th>MRU (Uniforme)</th><th>MRUV (Variado)</th></tr></thead><tbody><tr><td>Trayectoria</td><td>Línea recta</td><td>Línea recta</td></tr><tr><td>Velocidad</td><td>Constante (sin cambios)</td><td>Variable uniformemente</td></tr><tr><td>Aceleración</td><td>Nula (a = 0)</td><td>Constante (a ≠ 0)</td></tr><tr><td>Gráfica (x-t)</td><td>Línea recta inclinada</td><td>Parábola curva</td></tr></tbody></table></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-lightbulb"></i> Resolución de Problemas</h2><div class="diapo-steps"><div class="diapo-step"><div class="diapo-step-num">1</div><i class="fas fa-book-open diapo-step-icon"></i><h4>Lectura</h4><p>Identifica los datos dados e incógnitas del ejercicio.</p></div><div class="diapo-step"><div class="diapo-step-num">2</div><i class="fas fa-crosshairs diapo-step-icon"></i><h4>Origen</h4><p>Establece el marco de referencia y signos.</p></div><div class="diapo-step"><div class="diapo-step-num">3</div><i class="fas fa-calculator diapo-step-icon"></i><h4>Ecuación</h4><p>Selecciona la fórmula según MRU o MRUV.</p></div><div class="diapo-step"><div class="diapo-step-num">4</div><i class="fas fa-check-circle diapo-step-icon"></i><h4>Unidades</h4><p>Verifica y despeja valores en el Sistema Internacional.</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-map-location-dot"></i> Caso Real: Google Maps</h2><div class="diapo-text"><p>Las aplicaciones de mapas dividen las rutas en tramos rectos para calcular tiempos estimados de llegada.</p><p>Utilizan modelos de <strong>velocidad media</strong> y límites permisibles en carretera para estimar el desplazamiento total.</p></div></div>`,
+                `<div class="diapo-end"><div class="diapo-end-icon">🎓</div><h1>¿Preguntas?</h1><p>Repaso completado: Movimiento Rectilíneo Uniforme (MRU) y Variado (MRUV).</p><div class="diapo-end-footer">Física • Segundo de Bachillerato General</div></div>`
+            ];
+            function render1(i) { body1.innerHTML = d1[i]; cont1.textContent = `${i + 1} / ${d1.length}`; prev1.disabled = i === 0; next1.disabled = i === d1.length - 1; body1.scrollTop = 0; }
+            next1.onclick = () => { if (act1 < d1.length - 1) { act1++; render1(act1); } };
+            prev1.onclick = () => { if (act1 > 0) { act1--; render1(act1); } };
+            window.abrirDiapoUnidad1 = () => { act1 = 0; render1(act1); modal1.classList.add('active'); };
+            cerrar1.onclick = () => modal1.classList.remove('active');
+            modal1.onclick = (e) => { if (e.target === modal1) modal1.classList.remove('active'); };
+
+            // ==========================================
+            // LÓGICA UNIDAD 2
+            // ==========================================
+            const modal2 = document.getElementById('modalDiapoUnidad2');
+            const body2 = document.getElementById('diapoBodyUnidad2');
+            const prev2 = document.getElementById('btnDiapoPrev2');
+            const next2 = document.getElementById('btnDiapoNext2');
+            const cont2 = document.getElementById('diapoContador2');
+            const cerrar2 = document.getElementById('cerrarDiapoBtn2');
+            let act2 = 0;
+            const d2 = [
+                `<div class="diapo-cover"><div class="diapo-cover-badge">Física • 2.º Bachillerato</div><h1>Movimiento en Dos Dimensiones</h1><p>Análisis del movimiento bidimensional, vectores y tiro parabólico.</p></div>`,
+                `<div class="diapo-highlight"><i class="fas fa-arrows-alt diapo-highlight-icon"></i><h2>Fundamentos del Movimiento 2D</h2><p>Comprendiendo cómo los objetos se desplazan simultáneamente en horizontal y vertical en el plano cartesiano.</p></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-vector-square"></i> ¿Qué es el Movimiento en 2D?</h2><div class="diapo-cards-grid cols-2"><div class="diapo-card"><i class="fas fa-chart-line diapo-card-icon"></i><h4>Definición en el Plano XY</h4><p>Es el movimiento de un cuerpo cuyas posiciones varían en dos ejes perpendiculares (horizontal X y vertical Y) al mismo tiempo.</p></div><div class="diapo-card"><i class="fas fa-location-arrow diapo-card-icon"></i><h4>Representación Vectorial</h4><p>Su posición, velocidad y aceleración se expresan mediante vectores componentes independientes en cada eje del plano cartesiano.</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-asterisk"></i> Principio de Superposición</h2><div class="diapo-text"><p><strong>Aportación de Galileo Galilei:</strong> El movimiento en dos dimensiones puede descomponerse en dos movimientos rectilíneos simultáneos e independientes entre sí.</p><ul><li>El movimiento en el eje X no afecta al movimiento en el eje Y, y viceversa.</li><li>Simplifica significativamente su cálculo.</li></ul></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-cubes"></i> Componentes del Movimiento</h2><div class="diapo-cards-grid cols-3"><div class="diapo-card"><h4>Eje Horizontal (X)</h4><p>Inercia pura sin aceleración (ax = 0). Corresponde a un Movimiento Rectilíneo Uniforme (MRU).</p></div><div class="diapo-card"><h4>Eje Vertical (Y)</h4><p>Afectado por la gravedad (ay = -g). Corresponde a un Movimiento Uniformemente Acelerado (MRUA).</p></div><div class="diapo-card"><h4>Trayectoria Resultante</h4><p>La combinación del MRU horizontal y el MRUA vertical produce una curva cuadrática continua denominada parábola.</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-forward"></i> Lanzamiento Horizontal</h2><div class="diapo-text"><ul><li>Ocurre cuando un objeto se dispara con velocidad inicial exclusivamente horizontal (V0y = 0).</li><li>Un objeto lanzado horizontalmente y otro dejado caer tardan exactamente lo mismo en tocar el suelo.</li><li>La velocidad en X se mantiene constante durante toda la caída.</li><li>La velocidad en Y aumenta de forma uniforme hacia abajo por acción de la gravedad.</li></ul></div></div>`,
+                `<div class="diapo-highlight"><i class="fas fa-arrow-down diapo-highlight-icon"></i><h2>Aceleración Gravitacional</h2><p><strong>9.8 m/s²</strong> en dirección vertical (-Y). En el movimiento de proyectiles cerca de la superficie terrestre, la única aceleración es la de la gravedad dirigida hacia el centro de la Tierra.</p></div>`,
+                `<div class="diapo-highlight"><i class="fas fa-bullseye diapo-highlight-icon"></i><h2>Tiro Parabólico u Oblicuo</h2><p>Análisis detallado de proyectiles lanzados con un ángulo de elevación θ respecto a la horizontal.</p></div>`,
+                `<div class="diapo-formula-slide"><div class="diapo-formula-sub">Trigonometría del Disparo</div><h2 class="diapo-subtitle" style="justify-content:center;"><i class="fas fa-calculator"></i> Descomposición de Velocidad</h2><div class="formula-box">v₀ₓ = v₀ · cos(θ)</div><div class="formula-box">v₀ᵧ = v₀ · sin(θ)</div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-calculator"></i> Ecuaciones Fundamentales</h2><ul class="diapo-text" style="list-style-type:none; padding-left:0;"><li style="margin-bottom:10px;">✓ <strong>Posición Horizontal:</strong> <div class="formula-box">x = v₀ₓ · t</div></li><li style="margin-bottom:10px;">✓ <strong>Posición Vertical:</strong> <div class="formula-box">y = v₀ᵧ · t - ½gt²</div></li><li style="margin-bottom:10px;">✓ <strong>Velocidad Vertical Instantánea:</strong> <div class="formula-box">vᵧ = v₀ᵧ - g · t</div></li><li style="margin-bottom:10px;">✓ <strong>Altura Máxima (Ymáx):</strong> <div class="formula-box">Ocurre cuando vᵧ = 0</div></li></ul></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-chart-bar"></i> Alcance según el Ángulo</h2><div class="diapo-text"><ul><li><strong>15°:</strong> 50% del máximo</li><li><strong>30°:</strong> 86.6% del máximo</li><li><strong>45°:</strong> 100% (Alcance máximo)</li><li><strong>60°:</strong> 86.6% del máximo</li><li><strong>75°:</strong> 50% del máximo</li></ul><p>Nota pedagógica: Los ángulos complementarios (ej. 30° y 60°) logran exactamente el mismo alcance horizontal (Xmáx), pero con distintas alturas máximas.</p></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-futbol"></i> Ejemplos en la Vida Real</h2><div class="diapo-cards-grid cols-2"><div class="diapo-card"><h4>Deportes de Balón</h4><p>Lanzamientos de baloncesto, tiros libres en fútbol y saques de tenis siguen trayectorias parabólicas.</p></div><div class="diapo-card"><h4>Fuentes de Agua</h4><p>Las gotas expulsadas por los chorros de agua trazan parábolas perfectas continuas en el aire.</p></div><div class="diapo-card"><h4>Proyectiles Reales</h4><p>Cualquier objeto impulsado en el aire sin motor propio se comporta según las leyes del tiro oblicuo.</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-balance-scale"></i> Comparativa: Eje X vs Eje Y</h2><table class="diapo-table"><thead><tr><th>Criterio</th><th>Eje Horizontal (X)</th><th>Eje Vertical (Y)</th></tr></thead><tbody><tr><td>Tipo de Movimiento</td><td>M.R.U.</td><td>M.R.U.A.</td></tr><tr><td>Aceleración</td><td>ax = 0 m/s²</td><td>ay = -9.8 m/s²</td></tr><tr><td>Velocidad</td><td>Constante (vx = v0x)</td><td>Variable (vy = v0y - gt)</td></tr><tr><td>Fórmula de Posición</td><td>x = v0x · t</td><td>y = v0y · t - ½ g · t²</td></tr></tbody></table></div>`,
+                `<div class="diapo-highlight"><i class="fas fa-bullseye diapo-highlight-icon"></i><h2>Ángulo Óptimo: 45°</h2><p>Alcance Máximo Teórico. El ángulo de 45° proporciona la combinación óptima entre el tiempo de permanencia en el aire y la velocidad de avance horizontal. Matemáticamente, sin fricción, sin 2(45°) = sin 90° = 1.</p></div>`,
+                `<div class="diapo-end"><div class="diapo-end-icon">🎓</div><h1>¿Preguntas o Dudas?</h1><p>¡Gracias por su atención! Recuerda repasar las fórmulas y practicar los ejercicios de tiro parabólico.</p><div class="diapo-end-footer">Física de 2º de Bachillerato | Unidad 1: Movimiento y Fuerza</div></div>`
+            ];
+            function render2(i) { body2.innerHTML = d2[i]; cont2.textContent = `${i + 1} / ${d2.length}`; prev2.disabled = i === 0; next2.disabled = i === d2.length - 1; body2.scrollTop = 0; }
+            next2.onclick = () => { if (act2 < d2.length - 1) { act2++; render2(act2); } };
+            prev2.onclick = () => { if (act2 > 0) { act2--; render2(act2); } };
+            window.abrirDiapoUnidad2 = () => { act2 = 0; render2(act2); modal2.classList.add('active'); };
+            cerrar2.onclick = () => modal2.classList.remove('active');
+            modal2.onclick = (e) => { if (e.target === modal2) modal2.classList.remove('active'); };
+
+            // ==========================================
+            // LÓGICA UNIDAD 3
+            // ==========================================
+            const modal3 = document.getElementById('modalDiapoUnidad3');
+            const body3 = document.getElementById('diapoBodyUnidad3');
+            const prev3 = document.getElementById('btnDiapoPrev3');
+            const next3 = document.getElementById('btnDiapoNext3');
+            const cont3 = document.getElementById('diapoContador3');
+            const cerrar3 = document.getElementById('cerrarDiapoBtn3');
+            let act3 = 0;
+            const d3 = [
+                `<div class="diapo-cover"><div class="diapo-cover-badge">Física • 2.º Bachillerato</div><h1>Movimiento Circular</h1><p>Conceptos, Magnitudes y Aplicaciones Fundamentales en Física.</p></div>`,
+                `<div class="diapo-highlight"><i class="fas fa-circle-notch diapo-highlight-icon"></i><h2>Sección 1</h2><p>Fundamentos Cinematológicos de la Trayectoria Circular.</p></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-sync-alt"></i> ¿Qué es el Movimiento Circular?</h2><div class="diapo-cards-grid cols-2"><div class="diapo-card"><h4>Definición y Trayectoria</h4><p>Movimiento curvilíneo cuya trayectoria es una circunferencia. Mantiene un punto fijo central llamado centro de rotación. La distancia del móvil al centro es constante e igual al radio (r).</p></div><div class="diapo-card"><h4>Naturaleza del Vector Velocidad</h4><p>El vector velocidad cambia continuamente de dirección. En todo instante es tangente a la trayectoria circular. Incluso a rapidez constante, existe aceleración por cambio de dirección.</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-ruler-combined"></i> Magnitudes Angulares</h2><div class="diapo-text"><ul><li><strong>Ángulo (θ):</strong> Medida del arco recorrido expresada en radianes (rad).</li><li><strong>Longitud de Arco (s):</strong> Distancia métrica recorrida en el borde del círculo.</li><li><strong>Relación Fundamental:</strong> La distancia se calcula como <strong>s = θ · r</strong>.</li></ul><div class="formula-box">s = θ · r</div></div></div>`,
+                `<div class="diapo-highlight"><i class="fas fa-sync diapo-highlight-icon"></i><h2>Equivalencia Angular Clave</h2><p><strong>2π rad</strong> equivale a 1 Vuelta Completa (360°). Un radian es el ángulo central que subtiende un arco de longitud igual al radio de la circunferencia.</p></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-tachometer-alt"></i> Movimiento Circular Uniforme (MCU)</h2><div class="diapo-text"><ul><li><strong>Rapidez Angular Constante:</strong> El móvil barre ángulos iguales en intervalos de tiempo exactamente iguales.</li><li><strong>Velocidad Variable en Dirección:</strong> Aunque el módulo de la rapidez no cambia, la dirección del vector varía a cada instante.</li><li><strong>Movimiento Periódico:</strong> Pasa por cada punto del círculo en intervalos regulares de tiempo.</li><li><strong>Aceleración Angular Nula:</strong> No existe variación en la rapidez con la que gira el objeto (α = 0).</li></ul></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-clock"></i> Periodo y Frecuencia</h2><div class="diapo-cards-grid cols-2"><div class="diapo-card"><h4>Periodo (T)</h4><p>Tiempo empleado en efectuar una vuelta completa. Unidad S.I.: Segundos (s).</p><div class="formula-box" style="font-size:0.9rem;">T = 2π / ω</div></div><div class="diapo-card"><h4>Frecuencia (f)</h4><p>Número de vueltas completadas en la unidad de tiempo. Unidad S.I.: Hertz (Hz).</p><div class="formula-box" style="font-size:0.9rem;">f = 1 / T</div></div></div></div>`,
+                `<div class="diapo-highlight"><i class="fas fa-cogs diapo-highlight-icon"></i><h2>Sección 2</h2><p>Dinámica y Fuerzas en la Trayectoria Circular.</p></div>`,
+                `<div class="diapo-formula-slide"><div class="diapo-formula-sub">Origen Vectorial</div><h2 class="diapo-subtitle" style="justify-content:center;"><i class="fas fa-arrow-circle-right"></i> Aceleración Centrípeta</h2><p class="diapo-text" style="text-align:center; margin-bottom:15px;">Se produce por el cambio continuo en la dirección de la velocidad tangencial. Apunta siempre hacia el centro geométrico.</p><div class="formula-box" style="font-size: 1.3rem;">a_c = v² / r = ω² · r</div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-magnet"></i> Fuerza Centrípeta</h2><div class="diapo-cards-grid cols-2"><div class="diapo-card"><h4>Causa Mecánica</h4><p>Es la fuerza neta requerida para mantener a un objeto girando. Según Newton: <strong>F_c = m · a_c</strong>.</p></div><div class="diapo-card"><h4>Fricción en Curvas</h4><p>En un automóvil, la fricción entre las llantas y el asfalto actúa como la fuerza centrípeta que evita el derrape.</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-arrows-alt-h"></i> Velocidad Lineal vs Radio</h2><div class="diapo-text"><p>A una velocidad angular fija (ω = 5 rad/s), la rapidez tangencial aumenta en proporción directa con la distancia al centro de giro.</p><ul><li>Radio = 1 m → v = 5 m/s</li><li>Radio = 2 m → v = 10 m/s</li><li>Radio = 3 m → v = 15 m/s</li><li>Radio = 4 m → v = 20 m/s</li></ul><div class="formula-box">v = ω · r</div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-chart-line"></i> Movimiento Circular Variado (MCUV)</h2><div class="diapo-cards-grid cols-2"><div class="diapo-card"><h4>Aceleración Angular (α)</h4><p>Ocurre cuando la velocidad angular cambia en el tiempo. Si aumenta: α > 0. Si frena: α < 0.</p></div><div class="diapo-card"><h4>Aceleración Tangencial (a_t)</h4><p>Mide la variación en el módulo de la velocidad. Perpendicular a la aceleración centrípeta.</p><div class="formula-box" style="font-size:0.8rem;">a_t = α · r</div></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-globe"></i> Aplicaciones Reales</h2><div class="diapo-cards-grid cols-3"><div class="diapo-card"><h4>Satélites Espaciales</h4><p>Trayectoria circular sostenida por atracción gravitatoria.</p></div><div class="diapo-card"><h4>Juegos Mecánicos</h4><p>Rotación con aceleración y rapidez angular controlada.</p></div><div class="diapo-card"><h4>Engranajes</h4><p>Transmisión de velocidad angular en maquinaria.</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-list"></i> Resumen de Fórmulas Clave</h2><table class="diapo-table"><thead><tr><th>Magnitud</th><th>Símbolo</th><th>Fórmula Fundamental</th><th>Unidad (S.I.)</th></tr></thead><tbody><tr><td>Desplazamiento Angular</td><td>θ</td><td>θ = ω · t</td><td>rad</td></tr><tr><td>Velocidad Angular</td><td>ω</td><td>ω = 2π / T</td><td>rad/s</td></tr><tr><td>Velocidad Lineal</td><td>v</td><td>v = ω · r</td><td>m/s</td></tr><tr><td>Aceleración Centrípeta</td><td>a_c</td><td>a_c = v² / r</td><td>m/s²</td></tr></tbody></table></div>`,
+                `<div class="diapo-end"><div class="diapo-end-icon">🎓</div><h1>¿Preguntas?</h1><p>¡Gracias por su atención e interés! Repasa las fórmulas y prepárate para los ejercicios.</p><div class="diapo-end-footer">Física | 2do Año de Bachillerato General Unificado</div></div>`
+            ];
+            function render3(i) { body3.innerHTML = d3[i]; cont3.textContent = `${i + 1} / ${d3.length}`; prev3.disabled = i === 0; next3.disabled = i === d3.length - 1; body3.scrollTop = 0; }
+            next3.onclick = () => { if (act3 < d3.length - 1) { act3++; render3(act3); } };
+            prev3.onclick = () => { if (act3 > 0) { act3--; render3(act3); } };
+            window.abrirDiapoUnidad3 = () => { act3 = 0; render3(act3); modal3.classList.add('active'); };
+            cerrar3.onclick = () => modal3.classList.remove('active');
+            modal3.onclick = (e) => { if (e.target === modal3) modal3.classList.remove('active'); };
+
+            // ==========================================
+            // LÓGICA UNIDAD 4
+            // ==========================================
+            const modal4 = document.getElementById('modalDiapoUnidad4');
+            const body4 = document.getElementById('diapoBodyUnidad4');
+            const prev4 = document.getElementById('btnDiapoPrev4');
+            const next4 = document.getElementById('btnDiapoNext4');
+            const cont4 = document.getElementById('diapoContador4');
+            const cerrar4 = document.getElementById('cerrarDiapoBtn4');
+            let act4 = 0;
+            const d4 = [
+                `<div class="diapo-cover"><div class="diapo-cover-badge">Física General • Tema 4</div><h1>Diagramas de Cuerpo Libre y Leyes de Newton</h1><p>Análisis del movimiento y las fuerzas en la naturaleza.</p></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-weight-hanging"></i> Concepto de Fuerza</h2><div class="diapo-text"><ul><li><strong>Magnitud vectorial:</strong> Posee módulo, dirección y sentido definidos.</li><li><strong>Interacción directa:</strong> Surge de la relación entre dos o más cuerpos.</li><li><strong>Causa del cambio:</strong> Altera el estado de reposo o movimiento de un objeto.</li><li><strong>Unidad en S.I.:</strong> Se mide en Newtons (N). 1N = 1kg · m/s².</li></ul></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-tachometer-alt"></i> Primera Ley: Inercia</h2><div class="diapo-text"><ul><li><strong>Estado natural:</strong> Un cuerpo permanece en reposo o MRU si no actúan fuerzas externas.</li><li><strong>Inercia:</strong> Resistencia natural de la materia a modificar su estado de movimiento.</li><li><strong>Fuerza neta nula:</strong> La suma vectorial de todas las fuerzas es igual a cero.</li><li><strong>Equilibrio:</strong> Condición cuando la aceleración del sistema es cero.</li></ul></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-rocket"></i> Segunda Ley: Dinámica</h2><div class="diapo-text"><ul><li><strong>Proporcionalidad:</strong> La aceleración es directamente proporcional a la fuerza neta aplicada.</li><li><strong>Relación con la masa:</strong> A mayor masa, menor será la aceleración producida.</li><li><strong>Misma dirección:</strong> El vector aceleración coincide siempre con la dirección de la fuerza.</li></ul><div class="formula-box" style="font-size: 1.3rem; margin-top: 15px;">ΣF = m · a</div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-exchange-alt"></i> Tercera Ley: Acción y Reacción</h2><div class="diapo-text"><ul><li><strong>Pares de fuerzas:</strong> Toda acción genera una reacción de igual magnitud pero sentido opuesto.</li><li><strong>Cuerpos distintos:</strong> Actúan siempre en objetos diferentes, jamás se anulan entre sí.</li><li><strong>Simultaneidad:</strong> Ambas fuerzas ocurren exactamente al mismo tiempo.</li><li><strong>Aplicaciones:</strong> Explicación de la propulsión de cohetes y el caminar.</li></ul></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-arrow-down"></i> Fuerzas Fundamentales</h2><div class="diapo-cards-grid cols-2"><div class="diapo-card"><h4>Peso (P)</h4><p>Fuerza de atracción gravitatoria hacia el centro terrestre. Apunta siempre verticalmente hacia abajo.</p></div><div class="diapo-card"><h4>Normal (N)</h4><p>Fuerza de soporte ejercida por una superficie. Es siempre perpendicular al plano de contacto.</p></div><div class="diapo-card"><h4>Tensión (T)</h4><p>Fuerza transmitida mediante cuerdas o cables tensionados. Se aleja siempre del cuerpo analizado.</p></div><div class="diapo-card"><h4>Fricción (f)</h4><p>Fuerza de contacto opuesta al movimiento o intento de deslizamiento entre superficies.</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-draw-polygon"></i> ¿Qué es un DCL?</h2><div class="diapo-text"><ul><li><strong>Representación gráfica:</strong> Esquema vectorial que aísla un cuerpo de su entorno.</li><li><strong>Solo fuerzas externas:</strong> Muestra únicamente las fuerzas aplicadas SOBRE el objeto.</li><li><strong>Modelo de partícula:</strong> Concentra toda la masa del objeto en un punto central.</li><li><strong>Herramienta clave:</strong> Facilita el planteamiento de ecuaciones matemáticas.</li></ul></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-list-ol"></i> Pasos para Elaborar un DCL</h2><div class="diapo-steps"><div class="diapo-step"><div class="diapo-step-num">1</div><i class="fas fa-cut diapo-step-icon"></i><h4>Aislar el cuerpo</h4><p>Dibuja el objeto independientemente de las superficies u otros cuerpos.</p></div><div class="diapo-step"><div class="diapo-step-num">2</div><i class="fas fa-arrows-alt diapo-step-icon"></i><h4>Establecer ejes</h4><p>Coloca un sistema de coordenadas cartesiano con origen en el objeto.</p></div><div class="diapo-step"><div class="diapo-step-num">3</div><i class="fas fa-arrow-up diapo-step-icon"></i><h4>Dibujar vectores</h4><p>Representa cada fuerza conocida (Peso, Normal, Tensión, Fricción).</p></div><div class="diapo-step"><div class="diapo-step-num">4</div><i class="fas fa-angle-double-right diapo-step-icon"></i><h4>Indicar dirección</h4><p>Añade inclinaciones y sentido del movimiento.</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-arrows-alt-h"></i> DCL: Plano Horizontal</h2><div class="diapo-text"><ul><li><strong>Eje Vertical (Y):</strong> El Peso (P) apunta hacia abajo y la Normal (N) hacia arriba. (N = P).</li><li><strong>Eje Horizontal (X):</strong> Se ubica la Fuerza aplicada (F) en el sentido del movimiento.</li><li><strong>Resistencia al avance:</strong> La Fricción (f) opone su vector en dirección contraria a F.</li><li><strong>Condición de avance:</strong> Movimiento acelerado si F > f.</li></ul></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-chart-line"></i> DCL: Plano Inclinado</h2><div class="diapo-text"><ul><li><strong>Rotación de ejes:</strong> El eje X se alinea paralelo a la superficie del plano inclinado.</li><li><strong>Descomposición del peso:</strong> Px = P · sin(θ), Py = P · cos(θ).</li><li><strong>Fuerza Normal:</strong> Equilibra la componente perpendicular del peso (N = Py).</li><li><strong>Deslizamiento:</strong> Es la fuerza responsable de acelerar el cuerpo cuesta abajo.</li></ul></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-link"></i> DCL: Cuerpos Enlazados</h2><div class="diapo-text"><ul><li><strong>Un DCL por objeto:</strong> Se dibuja un diagrama independiente para cada masa del sistema.</li><li><strong>Tensión compartida:</strong> La cuerda transmite la misma tensión (T) a ambos extremos.</li><li><strong>Aceleración común:</strong> Todos los objetos conectados se mueven con la misma aceleración.</li><li><strong>Poleas ideales:</strong> Masa despreciable y ausencia de fricción en la polea.</li></ul></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-calculator"></i> Ecuaciones de Movimiento</h2><div class="diapo-cards-grid cols-2"><div class="diapo-card"><h4>Sumatoria en Eje X</h4><p>Determina la aceleración en la dirección del movimiento.</p><div class="formula-box">ΣFx = m · ax</div></div><div class="diapo-card"><h4>Sumatoria en Eje Y</h4><p>En ausencia de movimiento vertical, aplica equilibrio.</p><div class="formula-box">ΣFy = 0</div></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-tasks"></i> Estrategia de Resolución</h2><div class="diapo-steps"><div class="diapo-step"><div class="diapo-step-num">1</div><h4>DCL preciso</h4><p>Dibuja todas las fuerzas externas.</p></div><div class="diapo-step"><div class="diapo-step-num">2</div><h4>Elegir ejes</h4><p>Eje X paralelo al movimiento.</p></div><div class="diapo-step"><div class="diapo-step-num">3</div><h4>Plantear ecuaciones</h4><p>Aplica ΣF = ma en cada eje.</p></div><div class="diapo-step"><div class="diapo-step-num">4</div><h4>Despejar incógnitas</h4><p>Resuelve el sistema algebraico.</p></div></div></div>`,
+                `<div class="diapo-end"><div class="diapo-end-icon">🎓</div><h1>¿Preguntas?</h1><p>Comprender las fuerzas es la clave para entender el movimiento del universo.</p><div class="diapo-end-footer">Física General • Segundo de Bachillerato</div></div>`
+            ];
+            function render4(i) { body4.innerHTML = d4[i]; cont4.textContent = `${i + 1} / ${d4.length}`; prev4.disabled = i === 0; next4.disabled = i === d4.length - 1; body4.scrollTop = 0; }
+            next4.onclick = () => { if (act4 < d4.length - 1) { act4++; render4(act4); } };
+            prev4.onclick = () => { if (act4 > 0) { act4--; render4(act4); } };
+            window.abrirDiapoUnidad4 = () => { act4 = 0; render4(act4); modal4.classList.add('active'); };
+            cerrar4.onclick = () => modal4.classList.remove('active');
+            modal4.onclick = (e) => { if (e.target === modal4) modal4.classList.remove('active'); };
+
+            // ==========================================
+            // LÓGICA UNIDAD 5
+            // ==========================================
+            const modal5 = document.getElementById('modalDiapoUnidad5');
+            const body5 = document.getElementById('diapoBodyUnidad5');
+            const prev5 = document.getElementById('btnDiapoPrev5');
+            const next5 = document.getElementById('btnDiapoNext5');
+            const cont5 = document.getElementById('diapoContador5');
+            const cerrar5 = document.getElementById('cerrarDiapoBtn5');
+            let act5 = 0;
+            const d5 = [
+                `<div class="diapo-cover"><div class="diapo-cover-badge">Física • 2.º Bachillerato</div><h1>Lanzamiento Vertical</h1><p>Estudio cinemático del movimiento unidimensional bajo la aceleración de la gravedad.</p></div>`,
+                `<div class="diapo-highlight"><i class="fas fa-arrow-up diapo-highlight-icon"></i><h2>¿Qué es el Lanzamiento Vertical?</h2><p>Comprendiendo las bases del movimiento rectilíneo en el eje vertical Y.</p></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-arrows-alt-v"></i> Concepto Fundamental</h2><div class="diapo-cards-grid cols-2"><div class="diapo-card"><h4>Eje Vertical</h4><p>Movimiento en línea recta realizado a lo largo del eje Y.</p></div><div class="diapo-card"><h4>Velocidad inicial</h4><p>Requiere v₀ ≠ 0 para poder elevar el cuerpo.</p></div><div class="diapo-card"><h4>Efecto de la gravedad</h4><p>La única aceleración presente es la gravedad (g).</p></div><div class="diapo-card"><h4>Modelo ideal</h4><p>Se desprecia totalmente la resistencia del aire.</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-globe"></i> El Rol de la Gravedad</h2><div class="diapo-text"><ul><li><strong>Atracción constante:</strong> Dirigida verticalmente hacia el centro terrestre.</li><li><strong>Dirección:</strong> Apunta siempre hacia abajo (sentido negativo del eje Y).</li><li><strong>En la subida:</strong> Frena progresivamente al objeto reduciendo su rapidez.</li><li><strong>En la bajada:</strong> Acelera el cuerpo haciendo que gane rapidez continuamente.</li></ul></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-ruler-vertical"></i> Magnitudes Cinemáticas</h2><div class="diapo-cards-grid cols-2"><div class="diapo-card"><h4>Posición y Altura (y, h)</h4><p>Indica la ubicación vertical del objeto respecto al punto de origen (suelo o plataforma). Se mide en metros (m).</p></div><div class="diapo-card"><h4>Velocidad y Tiempo (v, t)</h4><p>La velocidad (m/s) cambia cada segundo. El tiempo (s) registra la duración del ascenso y descenso del objeto.</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-sort-amount-up"></i> Tipos de Movimiento Vertical</h2><div class="diapo-cards-grid cols-3"><div class="diapo-card"><h4>Hacia Arriba</h4><p>v₀ > 0. Movimiento desacelerado durante el ascenso hasta detenerse en el punto más alto.</p></div><div class="diapo-card"><h4>Caída Libre</h4><p>v₀ = 0. Se deja caer el cuerpo desde el reposo. Aumenta su rapidez al descender.</p></div><div class="diapo-card"><h4>Hacia Abajo</h4><p>v₀ < 0. Se lanza con un impulso inicial hacia el suelo para aumentar su velocidad inicial.</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-arrow-circle-up"></i> Lanzamiento Hacia Arriba</h2><div class="diapo-text"><ul><li><strong>Velocidad inicial positiva:</strong> El impulso inicial vence momentáneamente la fuerza de gravedad.</li><li><strong>Movimiento retardado (MRUR):</strong> La rapidez disminuye a razón de 9.8 m/s por cada segundo.</li><li><strong>Punto más alto:</strong> Al alcanzar la altura máxima, la velocidad instantánea se vuelve cero (v = 0).</li><li><strong>Inversión del sentido:</strong> Tras detenerse, inicia inmediatamente su descenso en caída libre.</li></ul></div></div>`,
+                `<div class="diapo-highlight"><i class="fas fa-weight diapo-highlight-icon"></i><h2>Valor Estándar de la Gravedad</h2><p><strong>9.8 m/s²</strong>. Es una aceleración constante, independiente de la masa. Se toma como negativa (-g) si el eje Y apunta hacia arriba.</p></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-calculator"></i> Ecuaciones del Movimiento</h2><table class="diapo-table"><thead><tr><th>Magnitud a Calcular</th><th>Fórmula Cinemática</th></tr></thead><tbody><tr><td>Velocidad final (v)</td><td>v = v₀ - g · t</td></tr><tr><td>Posición vertical (y)</td><td>y = y₀ + v₀ · t - ½ · g · t²</td></tr><tr><td>Velocidad e Historia</td><td>v² = v₀² - 2 · g · (y - y₀)</td></tr><tr><td>Tiempo de Subida</td><td>t_subida = v₀ / g</td></tr></tbody></table></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-bullseye"></i> Puntos Clave del Recorrido</h2><div class="diapo-steps"><div class="diapo-step"><div class="diapo-step-num">1</div><h4>Altura Máxima</h4><p>Ocurre cuando la velocidad es 0 m/s.</p></div><div class="diapo-step"><div class="diapo-step-num">2</div><h4>Tiempo de Subida</h4><p>Tiempo para llegar al punto más alto.</p></div><div class="diapo-step"><div class="diapo-step-num">3</div><h4>Tiempo de Vuelo</h4><p>Tiempo total en el aire (2 × tiempo de subida).</p></div></div></div>`,
+                `<div class="diapo-highlight"><i class="fas fa-balance-scale diapo-highlight-icon"></i><h2>Simetría de Velocidades</h2><p>A una misma altura, la rapidez de subida es idéntica a la de bajada, pero con signo opuesto debido al sentido del movimiento.</p></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-clock"></i> Fases Temporales del Movimiento</h2><div class="diapo-steps"><div class="diapo-step"><div class="diapo-step-num">1</div><h4>Inicio</h4><p>Impulso inicial (v = v₀).</p></div><div class="diapo-step"><div class="diapo-step-num">2</div><h4>Ascenso</h4><p>La velocidad disminuye por g.</p></div><div class="diapo-step"><div class="diapo-step-num">3</div><h4>Cúspide</h4><p>Velocidad igual a cero.</p></div><div class="diapo-step"><div class="diapo-step-num">4</div><h4>Retorno</h4><p>Aceleración en descenso.</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-rocket"></i> Aplicaciones en el Mundo Real</h2><div class="diapo-text"><p>Desde el despegue vertical de cohetes e ingenios espaciales hasta la biomecánica de saltos atléticos y deportes de balón, las leyes del lanzamiento vertical nos permiten predecir trayectorias precisas y diseñar tecnologías avanzadas.</p></div></div>`,
+                `<div class="diapo-end"><div class="diapo-end-icon">🎓</div><h1>¿Preguntas?</h1><p>El estudio de la cinemática nos permite entender cómo se mueve el universo.</p><div class="diapo-end-footer">Ministerio de Educación • Física 2.º Bachillerato • Tema 5</div></div>`
+            ];
+            function render5(i) { body5.innerHTML = d5[i]; cont5.textContent = `${i + 1} / ${d5.length}`; prev5.disabled = i === 0; next5.disabled = i === d5.length - 1; body5.scrollTop = 0; }
+            next5.onclick = () => { if (act5 < d5.length - 1) { act5++; render5(act5); } };
+            prev5.onclick = () => { if (act5 > 0) { act5--; render5(act5); } };
+            window.abrirDiapoUnidad5 = () => { act5 = 0; render5(act5); modal5.classList.add('active'); };
+            cerrar5.onclick = () => modal5.classList.remove('active');
+            modal5.onclick = (e) => { if (e.target === modal5) modal5.classList.remove('active'); };
+
+            // ==========================================
+            // LÓGICA UNIDAD 6
+            // ==========================================
+            const modal6 = document.getElementById('modalDiapoUnidad6');
+            const body6 = document.getElementById('diapoBodyUnidad6');
+            const prev6 = document.getElementById('btnDiapoPrev6');
+            const next6 = document.getElementById('btnDiapoNext6');
+            const cont6 = document.getElementById('diapoContador6');
+            const cerrar6 = document.getElementById('cerrarDiapoBtn6');
+            let act6 = 0;
+            const d6 = [
+                `<div class="diapo-cover"><div class="diapo-cover-badge">Física • 2.º de Bachillerato</div><h1>Fuerza Elástica</h1><p>Deformación de cuerpos, Ley de Hooke y aplicaciones prácticas en la ciencia y la tecnología.</p></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-compress-alt"></i> ¿Qué es la Fuerza Elástica?</h2><div class="diapo-text"><ul><li>Es la fuerza que ejerce un objeto deformado para recuperar su forma y tamaño original.</li><li>Actúa como una <strong>fuerza restauradora</strong>: siempre se opone al sentido de la deformación.</li><li>Se manifiesta en resortes, gomas, arcos y estructuras elásticas sometidas a tensión o compresión.</li><li>Su magnitud depende directamente de cuánto se estire o comprima el material.</li></ul></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-expand-arrows-alt"></i> Deformación Elástica vs. Plástica</h2><div class="diapo-cards-grid cols-2"><div class="diapo-card"><h4>Deformación Elástica</h4><p><strong>Comportamiento Reversible:</strong> El cuerpo recupera totalmente su forma inicial cuando deja de actuar la fuerza. Ejemplos: Resortes, ligas de goma, balones inflados.</p></div><div class="diapo-card"><h4>Deformación Plástica</h4><p><strong>Comportamiento Permanente:</strong> El cuerpo no vuelve a su estado inicial tras retirar la fuerza. Ejemplos: Plastilina, alambres doblados, latas aplastadas.</p></div></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-history"></i> Historia: La Ley de Hooke</h2><div class="diapo-text"><p>El científico británico <strong>Robert Hooke (1678)</strong> formuló la ley fundamental que rige el comportamiento elástico de los sólidos.</p><p>Publicó originalmente su hallazgo como un anagrama en latín: <strong>"ceiiinosssttuv"</strong>.</p><p>Su significado: <em>"Ut tensio sic vis"</em> (Como es la extensión, así es la fuerza).</p></div></div>`,
+                `<div class="diapo-formula-slide"><div class="diapo-formula-sub">Fórmula Fundamental</div><h2 class="diapo-subtitle" style="justify-content:center;"><i class="fas fa-calculator"></i> Ecuación de la Ley de Hooke</h2><div class="formula-box" style="font-size: 1.5rem; margin: 20px 0;">F_e = -k · Δx</div><div class="diapo-text" style="text-align:left;"><ul><li><strong>Fuerza Elástica (F_e):</strong> Se mide en Newtons (N). Es la fuerza restauradora opuesta a la deformación.</li><li><strong>Constante (k):</strong> Se mide en N/m. Representa la rigidez del resorte.</li><li><strong>Deformación (Δx):</strong> Se mide en metros (m). Es la variación de longitud (Δx = x - x₀).</li></ul></div></div>`,
+                `<div class="diapo-end"><div class="diapo-end-icon">🎓</div><h1>¿Preguntas?</h1><p>¡Gracias por su atención! La fuerza elástica está presente en la naturaleza y en la tecnología.</p><div class="diapo-end-footer">Física 2º Bachillerato • Tema 6: Fuerza Elástica</div></div>`
+            ];
+            function render6(i) { body6.innerHTML = d6[i]; cont6.textContent = `${i + 1} / ${d6.length}`; prev6.disabled = i === 0; next6.disabled = i === d6.length - 1; body6.scrollTop = 0; }
+            next6.onclick = () => { if (act6 < d6.length - 1) { act6++; render6(act6); } };
+            prev6.onclick = () => { if (act6 > 0) { act6--; render6(act6); } };
+            window.abrirDiapoUnidad6 = () => { act6 = 0; render6(act6); modal6.classList.add('active'); };
+            cerrar6.onclick = () => modal6.classList.remove('active');
+            modal6.onclick = (e) => { if (e.target === modal6) modal6.classList.remove('active'); };
+
+            // ==========================================
+            // LÓGICA UNIDAD 7
+            // ==========================================
+            const modal7 = document.getElementById('modalDiapoUnidad7');
+            const body7 = document.getElementById('diapoBodyUnidad7');
+            const prev7 = document.getElementById('btnDiapoPrev7');
+            const next7 = document.getElementById('btnDiapoNext7');
+            const cont7 = document.getElementById('diapoContador7');
+            const cerrar7 = document.getElementById('cerrarDiapoBtn7');
+            let act7 = 0;
+            const d7 = [
+                `<div class="diapo-cover"><div class="diapo-cover-badge">Física • 2.º Bachillerato</div><h1>Movimiento Armónico Simple</h1><p>Análisis Cinemático, Modelación Matemática y Aplicaciones Tecnológicas para la Sociedad.</p></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-wave-square"></i> ¿Qué es el Movimiento Armónico Simple (MAS)?</h2><div class="diapo-text"><p>Es un movimiento periódico y oscilatorio donde un cuerpo se mueve de un lado a otro alrededor de una posición de equilibrio.</p><ul><li>La fuerza restauradora es proporcional al desplazamiento y apunta hacia el punto de equilibrio.</li><li>Se describe mediante funciones trigonométricas (seno y coseno).</li><li>Ejemplos: Un péndulo, un resorte con una masa, las cuerdas de una guitarra.</li></ul></div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-ruler-combined"></i> Elementos del MAS</h2><div class="diapo-cards-grid cols-2"><div class="diapo-card"><h4>Amplitud (A)</h4><p>Máximo desplazamiento desde la posición de equilibrio. Se mide en metros (m).</p></div><div class="diapo-card"><h4>Periodo (T)</h4><p>Tiempo que tarda en realizarse una oscilación completa. Se mide en segundos (s).</p></div><div class="diapo-card"><h4>Frecuencia (f)</h4><p>Número de oscilaciones por segundo. Su unidad es el Hertz (Hz).</p></div><div class="diapo-card"><h4>Frecuencia Angular (ω)</h4><p>Rapidez de cambio del ángulo de fase. Se mide en rad/s.</p></div></div></div>`,
+                `<div class="diapo-formula-slide"><div class="diapo-formula-sub">Ecuaciones Fundamentales</div><h2 class="diapo-subtitle" style="justify-content:center;"><i class="fas fa-calculator"></i> Modelación Matemática</h2><div class="formula-box" style="font-size: 1.2rem; margin-bottom:10px;">x(t) = A · cos(ω · t + φ)</div><div class="formula-box" style="font-size: 1.2rem; margin-bottom:10px;">ω = 2π / T = 2π · f</div><div class="formula-box" style="font-size: 1.2rem;">v(t) = -A · ω · sin(ω · t + φ)</div></div>`,
+                `<div class="diapo-content-slide"><h2 class="diapo-subtitle"><i class="fas fa-cogs"></i> Ejemplos de MAS</h2><div class="diapo-cards-grid cols-2"><div class="diapo-card"><h4>Masa-Resorte</h4><p>Una masa unida a un resorte oscila horizontal o verticalmente. El periodo depende de la masa y la constante del resorte: T = 2π√(m/k).</p></div><div class="diapo-card"><h4>El Péndulo Simple</h4><p>Una masa suspendida de una cuerda oscila. El periodo depende de la longitud y la gravedad: T = 2π√(L/g).</p></div></div></div>`,
+                `<div class="diapo-end"><div class="diapo-end-icon">🎓</div><h1>¿Preguntas?</h1><p>¡Gracias por su atención! El estudio del MAS es fundamental para entender las ondas y el sonido.</p><div class="diapo-end-footer">Física 2º Bachillerato • Tema 7: Movimiento Armónico</div></div>`
+            ];
+            function render7(i) { body7.innerHTML = d7[i]; cont7.textContent = `${i + 1} / ${d7.length}`; prev7.disabled = i === 0; next7.disabled = i === d7.length - 1; body7.scrollTop = 0; }
+            next7.onclick = () => { if (act7 < d7.length - 1) { act7++; render7(act7); } };
+            prev7.onclick = () => { if (act7 > 0) { act7--; render7(act7); } };
+            window.abrirDiapoUnidad7 = () => { act7 = 0; render7(act7); modal7.classList.add('active'); };
+            cerrar7.onclick = () => modal7.classList.remove('active');
+            modal7.onclick = (e) => { if (e.target === modal7) modal7.classList.remove('active'); };
+
+
+            // ==========================================
+            // CONTROLES DE TECLADO GLOBALES
+            // ==========================================
+            document.addEventListener('keydown', (e) => {
+                if (modal1.classList.contains('active')) {
+                    if (e.key === 'Escape') modal1.classList.remove('active');
+                    if (e.key === 'ArrowRight') next1.click();
+                    if (e.key === 'ArrowLeft') prev1.click();
+                }
+                if (modal2.classList.contains('active')) {
+                    if (e.key === 'Escape') modal2.classList.remove('active');
+                    if (e.key === 'ArrowRight') next2.click();
+                    if (e.key === 'ArrowLeft') prev2.click();
+                }
+                if (modal3.classList.contains('active')) {
+                    if (e.key === 'Escape') modal3.classList.remove('active');
+                    if (e.key === 'ArrowRight') next3.click();
+                    if (e.key === 'ArrowLeft') prev3.click();
+                }
+                if (modal4.classList.contains('active')) {
+                    if (e.key === 'Escape') modal4.classList.remove('active');
+                    if (e.key === 'ArrowRight') next4.click();
+                    if (e.key === 'ArrowLeft') prev4.click();
+                }
+                if (modal5.classList.contains('active')) {
+                    if (e.key === 'Escape') modal5.classList.remove('active');
+                    if (e.key === 'ArrowRight') next5.click();
+                    if (e.key === 'ArrowLeft') prev5.click();
+                }
+                if (modal6.classList.contains('active')) {
+                    if (e.key === 'Escape') modal6.classList.remove('active');
+                    if (e.key === 'ArrowRight') next6.click();
+                    if (e.key === 'ArrowLeft') prev6.click();
+                }
+                if (modal7.classList.contains('active')) {
+                    if (e.key === 'Escape') modal7.classList.remove('active');
+                    if (e.key === 'ArrowRight') next7.click();
+                    if (e.key === 'ArrowLeft') prev7.click();
+                }
+            });
+
+
+            // ==========================================
+            // NUEVA LÓGICA DE LAS LECCIONES (QUIZ DE 10 PREGUNTAS)
+            // ==========================================
+            const nubeOverlay = document.getElementById('nubeLeccion');
+            const nubeBody = document.getElementById('nubeBody');
+            const nubeTitulo = document.getElementById('nubeTitulo');
+            const nubeSubtitulo = document.getElementById('nubeSubtitulo');
+            const nubeIcon = document.getElementById('nubeIcon');
+            const nubeCerrar = document.getElementById('nubeCerrar');
+            const nubeFooter = document.getElementById('nubeFooter');
+            const nubeEntendido = document.getElementById('nubeEntendido');
+
+            let currentLessonData = null;
+            let currentQuestionIndex = 0;
+            let score = 0;
+            let quizActive = false;
+
+            const leccionesData = {
+                l1: {
+                    titulo: "Movimiento Rectilíneo",
+                    subtitulo: "Cinemática en 1D",
+                    icono: "fa-car",
+                    preguntas: [
+                        { q: "¿Qué estudia la cinemática?", o: ["Las fuerzas", "El movimiento", "La energía"], c: 1 },
+                        { q: "¿Cuál es la unidad de velocidad en el S.I.?", o: ["m/s", "km/h", "m/s²"], c: 0 },
+                        { q: "En el MRU, la aceleración es...", o: ["Constante", "Nula", "Variable"], c: 1 },
+                        { q: "Si un auto frena, su aceleración es...", o: ["Positiva", "Negativa", "Cero"], c: 1 },
+                        { q: "En una gráfica x-t de MRU, la pendiente representa...", o: ["La aceleración", "La velocidad", "La distancia"], c: 1 },
+                        { q: "¿Qué significa MRUV?", o: ["Movimiento Recto Uniforme Veloz", "Movimiento Rectilíneo Uniformemente Variado", "Movimiento Recto Variable"], c: 1 },
+                        { q: "Si un móvil parte del reposo, su velocidad inicial es...", o: ["Cero", "Máxima", "Negativa"], c: 0 },
+                        { q: "La fórmula v = v₀ + a·t pertenece a...", o: ["MRU", "MRUV", "Caída libre"], c: 1 },
+                        { q: "En MRU, si la velocidad es 5 m/s, tras 2 segundos recorrió...", o: ["5 m", "10 m", "15 m"], c: 1 },
+                        { q: "¿Qué mide el velocímetro de un auto?", o: ["Rapidez instantánea", "Aceleración", "Distancia total"], c: 0 }
+                    ]
+                },
+                l2: {
+                    titulo: "Movimiento 2D",
+                    subtitulo: "Tiro Parabólico",
+                    icono: "fa-arrows-alt",
+                    preguntas: [
+                        { q: "¿En cuántos ejes se descompone el movimiento 2D?", o: ["1", "2", "3"], c: 1 },
+                        { q: "El movimiento en el eje X (horizontal) es...", o: ["MRU", "MRUV", "Caída libre"], c: 0 },
+                        { q: "El movimiento en el eje Y (vertical) es...", o: ["MRU", "MRUV", "Circular"], c: 1 },
+                        { q: "¿Qué fuerza actúa en el eje Y de un proyectil?", o: ["Fricción", "Gravedad", "Tensión"], c: 1 },
+                        { q: "El ángulo que da el alcance horizontal máximo es...", o: ["30°", "45°", "90°"], c: 1 },
+                        { q: "La componente horizontal de la velocidad es...", o: ["v₀·sin(θ)", "v₀·cos(θ)", "v₀·tan(θ)"], c: 1 },
+                        { q: "La trayectoria de un proyectil es una...", o: ["Línea recta", "Parábola", "Circunferencia"], c: 1 },
+                        { q: "En el punto más alto, la velocidad vertical es...", o: ["Máxima", "Cero", "Igual a la inicial"], c: 1 },
+                        { q: "Si lanzas una pelota y otra la dejas caer desde la misma altura, ¿cuál llega primero?", o: ["La lanzada", "La que se dejó caer", "Llegan al mismo tiempo"], c: 2 },
+                        { q: "La aceleración en el eje X es...", o: ["9.8 m/s²", "0 m/s²", "Depende del ángulo"], c: 1 }
+                    ]
+                },
+                l3: {
+                    titulo: "Movimiento Circular",
+                    subtitulo: "MCU y Fuerzas",
+                    icono: "fa-circle-notch",
+                    preguntas: [
+                        { q: "La trayectoria del movimiento circular es una...", o: ["Recta", "Parábola", "Circunferencia"], c: 2 },
+                        { q: "La unidad de velocidad angular en el S.I. es...", o: ["m/s", "rad/s", "Hz"], c: 1 },
+                        { q: "Una vuelta completa equivale a...", o: ["π rad", "2π rad", "360 rad"], c: 1 },
+                        { q: "La aceleración que apunta al centro se llama...", o: ["Tangencial", "Centrípeta", "Gravitacional"], c: 1 },
+                        { q: "La fórmula de la velocidad lineal es...", o: ["v = ω/r", "v = ω·r", "v = ω²·r"], c: 1 },
+                        { q: "El periodo (T) es...", o: ["El número de vueltas", "El tiempo de una vuelta", "La velocidad angular"], c: 1 },
+                        { q: "En el MCU, la rapidez angular es...", o: ["Variable", "Constante", "Cero"], c: 1 },
+                        { q: "La fuerza necesaria para mantener un giro es...", o: ["Centrífuga", "Centrípeta", "Normal"], c: 1 },
+                        { q: "Si el radio aumenta y la velocidad angular es constante, la velocidad lineal...", o: ["Aumenta", "Disminuye", "Sigue igual"], c: 0 },
+                        { q: "El periodo y la frecuencia son...", o: ["Iguales", "Inversos (T=1/f)", "Independientes"], c: 1 }
+                    ]
+                },
+                l4: {
+                    titulo: "Leyes de Newton",
+                    subtitulo: "Dinámica y DCL",
+                    icono: "fa-weight-hanging",
+                    preguntas: [
+                        { q: "La Primera Ley de Newton se conoce como Ley de...", o: ["Acción", "Inercia", "Gravedad"], c: 1 },
+                        { q: "La fórmula de la Segunda Ley es...", o: ["F = m·a", "E = mc²", "v = d/t"], c: 0 },
+                        { q: "La Tercera Ley dice que a toda acción corresponde una...", o: ["Fuerza mayor", "Reacción igual y opuesta", "Aceleración"], c: 1 },
+                        { q: "La unidad de fuerza en el S.I. es...", o: ["Joule", "Watt", "Newton"], c: 2 },
+                        { q: "Si la fuerza neta sobre un cuerpo es cero, este...", o: ["Acelera", "Está en reposo o MRU", "Frena"], c: 1 },
+                        { q: "La fuerza que se opone al movimiento se llama...", o: ["Peso", "Fricción", "Normal"], c: 1 },
+                        { q: "La fuerza con la que la Tierra atrae a un cuerpo es...", o: ["Masa", "Peso", "Inercia"], c: 1 },
+                        { q: "La fuerza perpendicular a una superficie se llama...", o: ["Normal", "Tensión", "Fricción"], c: 0 },
+                        { q: "A mayor masa, la aceleración (con la misma fuerza)...", o: ["Aumenta", "Disminuye", "Sigue igual"], c: 1 },
+                        { q: "Las fuerzas de acción y reacción actúan sobre...", o: ["El mismo cuerpo", "Cuerpos diferentes", "El aire"], c: 1 }
+                    ]
+                },
+                l5: {
+                    titulo: "Lanzamiento Vertical",
+                    subtitulo: "Caída y Tiro Vertical",
+                    icono: "fa-arrow-up",
+                    preguntas: [
+                        { q: "La aceleración en caída libre es aproximadamente...", o: ["9.8 m/s²", "0 m/s²", "Depende de la masa"], c: 0 },
+                        { q: "La dirección de la gravedad es...", o: ["Hacia arriba", "Hacia abajo", "Horizontal"], c: 1 },
+                        { q: "En el punto más alto de un lanzamiento vertical, la velocidad es...", o: ["Máxima", "Cero", "Igual a la inicial"], c: 1 },
+                        { q: "El tiempo de subida se calcula como...", o: ["v₀/g", "g/v₀", "v₀·g"], c: 0 },
+                        { q: "Si lanzas algo hacia arriba, ¿qué pasa con su velocidad mientras sube?", o: ["Aumenta", "Disminuye", "Es constante"], c: 1 },
+                        { q: "Al bajar, la velocidad del objeto...", o: ["Aumenta", "Disminuye", "Sigue igual"], c: 0 },
+                        { q: "El tiempo de vuelo total es...", o: ["La mitad del tiempo de subida", "El doble del tiempo de subida", "Igual al tiempo de subida"], c: 1 },
+                        { q: "¿La masa afecta el tiempo de caída libre?", o: ["Sí", "No (en el vacío)", "A veces"], c: 1 },
+                        { q: "La altura máxima se alcanza cuando...", o: ["v = v₀", "v = 0", "t = 0"], c: 1 },
+                        { q: "Al regresar al punto de partida, la velocidad tiene...", o: ["La misma magnitud y signo", "La misma magnitud, signo opuesto", "Mayor magnitud"], c: 1 }
+                    ]
+                },
+                l6: {
+                    titulo: "Fuerza Elástica",
+                    subtitulo: "Ley de Hooke",
+                    icono: "fa-compress-alt",
+                    preguntas: [
+                        { q: "La ley que rige el comportamiento de los resortes es la Ley de...", o: ["Newton", "Hooke", "Pascal"], c: 1 },
+                        { q: "La fórmula de la Ley de Hooke es...", o: ["F = m·a", "F = -k·Δx", "F = P·V"], c: 1 },
+                        { q: "La unidad de la constante elástica (k) es...", o: ["N/m", "N", "kg"], c: 0 },
+                        { q: "¿Qué representa Δx en la fórmula?", o: ["El peso", "La deformación", "La fuerza"], c: 1 },
+                        { q: "La fuerza elástica es de tipo...", o: ["Restauradora", "Centrípeta", "Gravitacional"], c: 0 },
+                        { q: "Si estiras un resorte y lo sueltas, este...", o: ["Se queda estirado", "Vuelve a su posición", "Se rompe"], c: 1 },
+                        { q: "La deformación que no se recupera se llama...", o: ["Elástica", "Plástica", "Total"], c: 1 },
+                        { q: "La deformación que sí se recupera se llama...", o: ["Elástica", "Plástica", "Permanente"], c: 0 },
+                        { q: "Si 'k' es un valor grande, el resorte es...", o: ["Muy blando", "Muy rígido", "Pesado"], c: 1 },
+                        { q: "El signo negativo en la fórmula indica...", o: ["Que la fuerza es negativa", "Que se opone a la deformación", "Que no hay fuerza"], c: 1 }
+                    ]
+                },
+                l7: {
+                    titulo: "Movimiento Armónico Simple",
+                    subtitulo: "Oscilaciones",
+                    icono: "fa-wave-square",
+                    preguntas: [
+                        { q: "El movimiento de vaivén alrededor de un punto se llama...", o: ["Rectilíneo", "Armónico Simple", "Circular"], c: 1 },
+                        { q: "El tiempo de una oscilación completa se llama...", o: ["Frecuencia", "Periodo", "Amplitud"], c: 1 },
+                        { q: "El número de oscilaciones por segundo se llama...", o: ["Frecuencia", "Periodo", "Amplitud"], c: 0 },
+                        { q: "La unidad de frecuencia es...", o: ["Segundos", "Hertz", "Metros"], c: 1 },
+                        { q: "La relación entre periodo y frecuencia es...", o: ["T = f", "T = 1/f", "T = 2f"], c: 1 },
+                        { q: "La distancia máxima desde el equilibrio se llama...", o: ["Periodo", "Amplitud", "Fase"], c: 1 },
+                        { q: "En el punto de equilibrio, la fuerza restauradora es...", o: ["Máxima", "Cero", "Negativa"], c: 1 },
+                        { q: "Un ejemplo clásico de MAS es...", o: ["Un auto en carretera", "Un péndulo", "Una piedra cayendo"], c: 1 },
+                        { q: "El periodo de un péndulo depende de...", o: ["La masa", "La longitud", "El color"], c: 1 },
+                        { q: "El periodo de un sistema masa-resorte depende de...", o: ["La masa y la constante k", "La gravedad", "La amplitud"], c: 0 }
+                    ]
+                }
+            };
+
+            // Abrir lección y empezar quiz
+            document.querySelectorAll('.btn-abrir-leccion').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const id = btn.getAttribute('data-leccion');
+                    const data = leccionesData[id];
+                    
+                    if(data) {
+                        currentLessonData = data;
+                        currentQuestionIndex = 0;
+                        score = 0;
+                        quizActive = true;
+                        nubeTitulo.textContent = data.titulo;
+                        nubeSubtitulo.textContent = data.subtitulo;
+                        nubeIcon.innerHTML = `<i class="fas ${data.icono}"></i>`;
+                        nubeFooter.style.display = 'none'; // Ocultar footer al inicio
+                        nubeOverlay.classList.add('active');
+                        renderQuestion();
+                    }
+                });
+            });
+
+            // Función para renderizar la pregunta actual
+            function renderQuestion() {
+                if (currentQuestionIndex >= 10) {
+                    showResults();
+                    return;
+                }
+
+                const q = currentLessonData.preguntas[currentQuestionIndex];
+                const progreso = ((currentQuestionIndex) / 10) * 100;
+
+                let html = `
+                    <div class="quiz-container">
+                        <div class="quiz-progress-container">
+                            <div class="quiz-progress-bar" style="width: ${progreso}%"></div>
+                        </div>
+                        <div class="quiz-header">
+                            <span>Pregunta ${currentQuestionIndex + 1} de 10</span>
+                            <span class="quiz-score-badge">✅ Aciertos: ${score}</span>
+                        </div>
+                        <div class="quiz-question-text">${q.q}</div>
+                        <div class="quiz-options-list" id="quizOptions">
+                `;
+
+                q.o.forEach((opcion, index) => {
+                    html += `<button class="quiz-option-btn" onclick="checkAnswer(${index}, this)">${opcion}</button>`;
+                });
+
+                html += `
+                        </div>
+                        <button class="quiz-next-btn" id="quizNextBtn" onclick="nextQuestion()">Siguiente Pregunta <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                `;
+
+                nubeBody.innerHTML = html;
+            }
+
+            // Función para verificar la respuesta
+            window.checkAnswer = function(selectedIndex, btnElement) {
+                const q = currentLessonData.preguntas[currentQuestionIndex];
+                const buttons = document.querySelectorAll('.quiz-option-btn');
+                const nextBtn = document.getElementById('quizNextBtn');
+
+                // Deshabilitar todos los botones
+                buttons.forEach(btn => btn.disabled = true);
+
+                // Marcar correcta e incorrecta
+                if (selectedIndex === q.c) {
+                    btnElement.classList.add('correct');
+                    score++;
+                } else {
+                    btnElement.classList.add('wrong');
+                    // Mostrar la correcta
+                    buttons[q.c].classList.add('correct');
+                }
+
+                // Actualizar badge de aciertos
+                document.querySelector('.quiz-score-badge').innerHTML = `✅ Aciertos: ${score}`;
+
+                // Mostrar botón siguiente
+                nextBtn.style.display = 'block';
+            };
+
+            // Función para pasar a la siguiente pregunta
+            window.nextQuestion = function() {
+                currentQuestionIndex++;
+                renderQuestion();
+            };
+
+            // Función para mostrar los resultados finales
+            function showResults() {
+                const errores = 10 - score;
+                let mensaje = "";
+                let icono = "";
+                let color = "";
+
+                if (score >= 9) {
+                    mensaje = "¡Excelente! Eres un maestro de la física. 🌟";
+                    icono = "🏆";
+                    color = "#4caf50";
+                } else if (score >= 7) {
+                    mensaje = "¡Muy bien! Tienes una gran base, sigue así. ⭐";
+                    icono = "🎉";
+                    color = "#8bc34a";
+                } else if (score >= 5) {
+                    mensaje = "¡Aprobado! Pero puedes mejorar repasando un poco más. 📚";
+                    icono = "👍";
+                    color = "#f9a825";
+                } else {
+                    mensaje = "Sigue practicando, ¡la práctica hace al maestro! 💪";
+                    icono = "🤔";
+                    color = "#f44336";
+                }
+
+                let html = `
+                    <div class="quiz-result-screen">
+                        <div class="quiz-result-icon">${icono}</div>
+                        <div class="quiz-result-title">¡Lección Completada!</div>
+                        <div class="quiz-result-msg" style="color: ${color}">${mensaje}</div>
+                        
+                        <div class="quiz-result-score">
+                            <div class="quiz-stat-box">
+                                <h4>${score}</h4>
+                                <p>Aciertos</p>
+                            </div>
+                            <div class="quiz-stat-box fails">
+                                <h4>${errores}</h4>
+                                <p>Errores</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                nubeBody.innerHTML = html;
+                nubeFooter.style.display = 'flex'; // Mostrar el botón de cerrar
+            }
+
+            // Cerrar lección y resetear
+            const cerrarNube = () => {
+                nubeOverlay.classList.remove('active');
+                quizActive = false;
+                nubeFooter.style.display = 'none';
+            };
+            
+            nubeCerrar.addEventListener('click', cerrarNube);
+            nubeEntendido.addEventListener('click', cerrarNube);
+            nubeOverlay.addEventListener('click', (e) => {
+                if (e.target === nubeOverlay) cerrarNube();
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lecciones de DeepFísica</title>
+    <link rel="stylesheet" href="lecciones.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="lecciones-hub">
+
+    <div class="lecciones-container">
+
+        <header class="hub-header">
+            <div class="hub-icono">📚</div>
+            <h1>Lecciones de <span>DeepFísica</span></h1>
+            <p>Domina los fundamentos con explicaciones claras y ejemplos prácticos. ¡Tú puedes!</p>
+        </header>
+
+        <div class="progreso-global">
+            <div class="progreso-info">
+                <span><i class="fas fa-trophy"></i> Tu progreso</span>
+                <span id="progresoGlobalTexto">0 / 6 completadas</span>
+            </div>
+            <div class="progreso-barra">
+                <div class="progreso-barra-fill" id="progresoGlobalBarra"></div>
+            </div>
+        </div>
+
+        <div class="lecciones-grid">
+
+            <article class="leccion-card" data-leccion="1">
+                <div class="leccion-icono"><i class="fas fa-car"></i></div>
+                <span class="card-badge">Fundamentos</span>
+                <h3>Cinemática</h3>
+                <p>Movimiento, velocidad, aceleración y trayectorias.</p>
+                <div class="leccion-estado" id="estadoLeccion1">
+                    <span class="estado-pill pendiente">Pendiente</span>
+                </div>
+                <a href="leccion1.html" class="btn-leccion">
+                    <i class="fas fa-play"></i> Ver lección
+                </a>
+            </article>
+
+            <article class="leccion-card" data-leccion="2">
+                <div class="leccion-icono"><i class="fas fa-weight-hanging"></i></div>
+                <span class="card-badge">Fundamentos</span>
+                <h3>Dinámica</h3>
+                <p>Fuerzas, leyes de Newton y equilibrio.</p>
+                <div class="leccion-estado" id="estadoLeccion2">
+                    <span class="estado-pill pendiente">Pendiente</span>
+                </div>
+                <a href="leccion2.html" class="btn-leccion">
+                    <i class="fas fa-play"></i> Ver lección
+                </a>
+            </article>
+
+            <article class="leccion-card" data-leccion="3">
+                <div class="leccion-icono"><i class="fas fa-bolt"></i></div>
+                <span class="card-badge badge-avanzado">Avanzado</span>
+                <h3>Energía y Trabajo</h3>
+                <p>Energía cinética, potencial y conservación.</p>
+                <div class="leccion-estado" id="estadoLeccion3">
+                    <span class="estado-pill pendiente">Pendiente</span>
+                </div>
+                <a href="leccion3.html" class="btn-leccion">
+                    <i class="fas fa-play"></i> Ver lección
+                </a>
+            </article>
+
+            <article class="leccion-card" data-leccion="4">
+                <div class="leccion-icono"><i class="fas fa-lightbulb"></i></div>
+                <span class="card-badge badge-avanzado">Avanzado</span>
+                <h3>Electricidad</h3>
+                <p>Circuitos, corriente, voltaje y resistencia.</p>
+                <div class="leccion-estado" id="estadoLeccion4">
+                    <span class="estado-pill pendiente">Pendiente</span>
+                </div>
+                <a href="leccion4.html" class="btn-leccion">
+                    <i class="fas fa-play"></i> Ver lección
+                </a>
+            </article>
+
+            <article class="leccion-card" data-leccion="5">
+                <div class="leccion-icono"><i class="fas fa-magnet"></i></div>
+                <span class="card-badge badge-intermedio">Intermedio</span>
+                <h3>Magnetismo</h3>
+                <p>Campos magnéticos, fuerzas y aplicaciones.</p>
+                <div class="leccion-estado" id="estadoLeccion5">
+                    <span class="estado-pill pendiente">Pendiente</span>
+                </div>
+                <a href="leccion5.html" class="btn-leccion">
+                    <i class="fas fa-play"></i> Ver lección
+                </a>
+            </article>
+
+            <article class="leccion-card" data-leccion="6">
+                <div class="leccion-icono"><i class="fas fa-wave-square"></i></div>
+                <span class="card-badge badge-intermedio">Intermedio</span>
+                <h3>Ondas y Sonido</h3>
+                <p>Propagación, frecuencia, amplitud.</p>
+                <div class="leccion-estado" id="estadoLeccion6">
+                    <span class="estado-pill pendiente">Pendiente</span>
+                </div>
+                <a href="leccion6.html" class="btn-leccion">
+                    <i class="fas fa-play"></i> Ver lección
+                </a>
+            </article>
+
+        </div>
+
+        <div class="hub-footer">
+            <p>🎯 <strong>Meta:</strong> completa las 6 lecciones y conviértete en un maestro de la física.</p>
+            <button id="btnReiniciarProgreso" class="btn-leccion btn-secundario">
+                <i class="fas fa-redo"></i> Reiniciar progreso
+            </button>
+        </div>
+    </div>
+
+    <script src="lecciones.js"></script>
+</body>
+</html>

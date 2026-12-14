@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz de Física - DeepFísica</title>
+    <link rel="stylesheet" href="juego4.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+    <div class="quiz4-container">
+
+        <!-- ==================== PANTALLA DE INTRODUCCIÓN ==================== -->
+        <div id="pantalla4Intro" class="pantalla4 activa">
+            <div class="intro4-box">
+                <div class="intro4-icono">🧠</div>
+                <h1>Quiz de Física</h1>
+                <div class="intro4-texto">
+                    <p><strong>📖 Historia:</strong> La <strong>Academia DeepFísica</strong> ha abierto su torneo anual de conocimiento. Eres el nuevo concursante y deberás demostrar tu dominio en <strong>7 categorías</strong> basadas en el texto oficial de <strong>Segundo de Bachillerato</strong>.</p>
+                    <p><strong>🎯 Objetivo:</strong> Responde correctamente antes de que el tiempo se agote. Gana puntos extra por velocidad y rachas consecutivas. ¡Pero cuidado! Tienes solo <strong>3 vidas</strong>.</p>
+                    <p><strong>🎮 Reglas:</strong> Cada pregunta tiene <strong>10 segundos</strong> · Acertar suma puntos · Fallar o quedarte sin tiempo resta vidas · Una racha de 3+ te da multiplicador x2.</p>
+                    <p><i class="fas fa-trophy"></i> <strong>¿Aceptas el desafío?</strong></p>
+                </div>
+                <button id="btnComenzar4" class="btn4-iniciar">🚀 ¡Comenzar Quiz!</button>
+            </div>
+        </div>
+
+        <!-- ==================== PANTALLA DE CATEGORÍAS ==================== -->
+        <div id="pantalla4Categorias" class="pantalla4">
+            <div class="cat4-header">
+                <h2>📚 Elige una categoría</h2>
+                <p>Selecciona un tema para comenzar a responder</p>
+            </div>
+            <div class="cat4-grid" id="cat4Grid"></div>
+            <button id="btnAleatorio4" class="btn4-aleatorio">🎲 Modo Aleatorio (todas las categorías)</button>
+        </div>
+
+        <!-- ==================== PANTALLA DE JUEGO ==================== -->
+        <div id="pantalla4Juego" class="pantalla4">
+
+            <div class="quiz4-hud">
+                <div class="hud4-item">
+                    <span class="hud4-label">Puntos</span>
+                    <span class="hud4-valor" id="puntos4">0</span>
+                </div>
+                <div class="hud4-item">
+                    <span class="hud4-label">Vidas</span>
+                    <span class="hud4-valor" id="vidas4">❤️❤️❤️</span>
+                </div>
+                <div class="hud4-item">
+                    <span class="hud4-label">Racha</span>
+                    <span class="hud4-valor" id="racha4">0🔥</span>
+                </div>
+                <div class="hud4-item">
+                    <span class="hud4-label">Pregunta</span>
+                    <span class="hud4-valor" id="progreso4">1/10</span>
+                </div>
+            </div>
+
+            <div class="quiz4-timer-bg">
+                <div class="quiz4-timer-fill" id="timer4Fill"></div>
+            </div>
+
+            <div class="quiz4-categoria" id="categoriaActual4">Cinemática</div>
+
+            <div class="quiz4-pregunta" id="pregunta4Texto">Cargando...</div>
+
+            <div class="quiz4-opciones" id="opciones4Container"></div>
+
+            <div class="quiz4-feedback" id="feedback4"></div>
+        </div>
+
+        <!-- ==================== PANTALLA DE RESULTADOS ==================== -->
+        <div id="pantalla4Resultados" class="pantalla4">
+            <div class="result4-box">
+                <div class="result4-icono" id="result4Icono">🏆</div>
+                <h2 id="result4Titulo">¡Categoría completada!</h2>
+                <p id="result4Subtitulo"></p>
+                <div class="result4-stats" id="result4Stats"></div>
+                <div class="result4-botones">
+                    <button id="btnSiguienteCat4" class="btn4-iniciar">➡️ Elegir otra categoría</button>
+                    <button id="btnReintentar4" class="btn4-volver">🔄 Reintentar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== GAME OVER ==================== -->
+        <div id="pantalla4GameOver" class="pantalla4">
+            <div class="gameover4-box">
+                <div class="gameover4-icono">💀</div>
+                <h2>¡Sin vidas!</h2>
+                <p>Has agotado tus oportunidades.</p>
+                <p class="gameover4-puntos">Puntuación final: <span id="puntajeFinal4">0</span></p>
+                <div class="result4-botones">
+                    <button id="btnReiniciar4GO" class="btn4-iniciar">🔄 Jugar de nuevo</button>
+                    <button id="btnVolver4GO" class="btn4-volver">🏠 Volver al inicio</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="juego4.js"></script>
+</body>
+</html>
